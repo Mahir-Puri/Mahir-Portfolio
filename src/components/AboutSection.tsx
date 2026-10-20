@@ -16,10 +16,11 @@ export default function AboutSection() {
           className="flex md:block"
         >
           <img
-            src="/hero.jpeg"
-            alt="Mahir Puri sitting and listening attentively during a team discussion"
+            src="/hero-presenting.jpg"
+            alt="Mahir Puri presenting a project and gesturing toward a slide"
             className="h-32 w-32 md:h-40 md:w-40 rounded-xl object-cover ring-1 ring-white/10 shadow-soft"
-            style={{ objectPosition: '65% 30%' }}
+            style={{ objectPosition: '50% 25%' }}
+            loading="lazy"
           />
         </motion.div>
         <motion.div

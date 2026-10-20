@@ -14,6 +14,7 @@ type Item = {
 
 const SECTION_ITEMS: Item[] = [
   { id: 'sec-experience', label: 'Professional Experience', hint: 'Section', group: 'Sections', action: (nav) => nav('/#experience') },
+  { id: 'sec-open-source', label: 'Open Source', hint: 'Section', group: 'Sections', action: (nav) => nav('/#open-source') },
   { id: 'sec-projects', label: 'Projects', hint: 'Section', group: 'Sections', action: (nav) => nav('/#projects') },
   { id: 'sec-skills', label: 'Technical Skills', hint: 'Section', group: 'Sections', action: (nav) => nav('/#skills') },
   { id: 'sec-education', label: 'Education & Recognition', hint: 'Section', group: 'Sections', action: (nav) => nav('/#education') },

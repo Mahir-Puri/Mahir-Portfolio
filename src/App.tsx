@@ -4,6 +4,7 @@ import { AppModeProvider, useAppMode } from './context/AppMode'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ExperienceSection from './components/ExperienceSection'
+import OpenSourceSection from './components/OpenSourceSection'
 import FeaturedProjectsSection from './components/FeaturedProjectsSection'
 import OngoingProjectsSection from './components/OngoingProjectsSection'
 import AdditionalProjectsSection from './components/AdditionalProjectsSection'
@@ -36,6 +37,7 @@ function AppShell() {
         {recruiterMode && <RecruiterSnapshot />}
 
         <ExperienceSection />
+        <OpenSourceSection />
 
         <section className="px-4 md:px-8 mt-10 space-y-10">
           <FeaturedProjectsSection />

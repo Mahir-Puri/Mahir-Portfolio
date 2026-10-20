@@ -30,6 +30,57 @@ export interface Project {
 
 export const featuredProjects: Project[] = [
   {
+    slug: 'bidforge-ad-bidding-simulator',
+    title: 'BidForge: Real-Time Ad Bidding Simulator',
+    oneLiner:
+      'A C++ bidding server and a Go auction simulator for testing ad selection under budget limits, without letting a campaign overspend.',
+    status: 'Completed',
+    year: '2026',
+    category: 'Featured',
+    tech: ['C++17', 'Go', 'Python'],
+    github: 'https://github.com/Mahir-Puri/BidForge',
+    recruiterPriority: true,
+    detail: {
+      problem:
+        'An ad server has to pick a winner for every request while never letting a campaign spend past its budget, even when many requests hit the same campaign at once.',
+      architecture:
+        'A C++17 bidding server selects ads for incoming requests. A Go simulator drives it with 1,000 auctions per run so budget behavior can be checked end to end instead of one request at a time.',
+      decision:
+        'Campaign matching started as a full scan over every campaign. I replaced it with a category index, so a request only looks at campaigns in its own category.',
+      reliability:
+        'Budget checks have to hold under concurrency. Two requests racing for the same campaign can both win and push it over budget if the check and the spend are not handled together.',
+      testing:
+        'I ran 64 concurrent requests against the server and checked every campaign against its budget afterward, and benchmarked matching with 1,000 campaigns across 100 categories.',
+      outcome:
+        'No overspending in the concurrency tests, and campaign matching ran 97% faster than the full scan in local benchmarks.',
+    },
+  },
+  {
+    slug: 'strands-multi-agent-security-auditing',
+    title: 'Strands: Multi-Agent Security Auditing Pipeline',
+    oneLiner:
+      'A security auditing pipeline where three specialist agents look for vulnerabilities and a supervisor rewrites the plan as findings come in.',
+    status: 'Completed',
+    year: '2026',
+    category: 'Featured',
+    tech: ['Python', 'FastAPI', 'Anthropic API'],
+    github: 'https://github.com/Mahir-Puri/strands',
+    recruiterPriority: true,
+    detail: {
+      problem:
+        'A single pass of static analysis or a single model call misses vulnerabilities that only show up once earlier findings are put together.',
+      why: 'I wanted to know whether a few narrow agents with a supervisor could audit code more thoroughly than one general call, and I wanted a real number for it instead of a demo.',
+      architecture:
+        "Three specialist agents each investigate one class of problem. A supervisor reads each agent's findings as they arrive and updates the investigation plan before the next agent runs.",
+      decision:
+        'Each agent only gets the tools its job needs. A misbehaving agent can do less damage, and its output is easier to reason about.',
+      testing:
+        'I scored it with precision, recall, and F1 against 11 vulnerabilities planted across 3 repositories. Model calls are recorded and replayed, so the 50 automated tests give the same result every run.',
+      learned:
+        'Evaluation was most of the work. Without replayable runs, every change to a prompt was a guess.',
+    },
+  },
+  {
     slug: 'rtpn-payments-network',
     title: 'RTPN: Real-Time Payments Network Simulator',
     oneLiner:
@@ -67,7 +118,6 @@ export const featuredProjects: Project[] = [
     category: 'Featured',
     tech: ['Python', 'FastAPI', 'PostgreSQL', 'DynamoDB', 'SQS'],
     github: 'https://github.com/Mahir-Puri/anchor-runtime',
-    recruiterPriority: true,
     detail: {
       problem:
         'Long-running workflows can be interrupted mid-task by a crash, restart, or timeout. Naive retries risk repeating side effects that already completed.',
@@ -111,34 +161,6 @@ export const featuredProjects: Project[] = [
     },
   },
   {
-    slug: 'marmotsat-ground-station-backend',
-    title: 'MARMOTSat Ground Station Backend',
-    oneLiner:
-      "Binary telemetry processing for UVic's satellite ground station, with offset-based reassembly for fragmented and out-of-order packets.",
-    status: 'Completed',
-    year: 'Jan 2025 – Sept 2025',
-    category: 'Featured',
-    tech: ['Python', 'FastAPI', 'Pytest'],
-    github: 'https://github.com/UVicSatelliteDesign/COMP_SLIP-GS',
-    detail: {
-      problem:
-        'Radio transmissions from the ground station arrive as fragmented, duplicate, incomplete, and out-of-order binary packets that need to be reassembled into complete images and telemetry.',
-      why: "I built this for UVic's satellite engineering team so we could recover usable data from real, imperfect radio passes instead of only clean lab conditions.",
-      architecture:
-        'A Python backend listens to the ground-station feed, parses raw radio frames, and reconstructs images alongside time-aligned telemetry, with a predictable storage layout for images, CSV telemetry, and metadata.',
-      decision:
-        'I designed offset-aware packet reassembly so packets that arrive out of order still land in the correct position in the final image, instead of assuming packets arrive in sequence.',
-      reliability:
-        'Field passes are noisy: packets can be dropped, duplicated, or arrive in the wrong order, so reassembly has to be defensive rather than assuming a clean stream.',
-      testing:
-        'I wrote a pytest suite covering duplicate, incomplete, and out-of-order packet cases using recorded logs and synthetic edge cases, and expanded coverage to cut regressions by 50%.',
-      outcome:
-        'The team can reconstruct images and telemetry from real ground passes, with clear logs for debugging after each pass.',
-      learned:
-        'How much reliability work in an RF pipeline is really about defensive parsing and good logging, not the parsing logic itself.',
-    },
-  },
-  {
     slug: 'adversary-llm-security-harness',
     title: 'Adversary: LLM Security Testing Harness',
     oneLiner:
@@ -148,7 +170,6 @@ export const featuredProjects: Project[] = [
     category: 'Featured',
     tech: ['Python', 'GitHub Actions', 'LLM-as-judge'],
     github: 'https://github.com/Mahir-Puri/adversary',
-    recruiterPriority: true,
     detail: {
       problem:
         'LLM-integrated applications can be vulnerable to prompt injection, data exfiltration, jailbreaks, tool misuse, and system-prompt leakage, and these failure modes are easy to miss with manual testing.',
@@ -165,30 +186,6 @@ export const featuredProjects: Project[] = [
         '100% detection on the defined injected test set. That is a test-set result, not a general security guarantee.',
       learned:
         'How much of practical LLM security testing is judge design and calibration, not just writing attack prompts.',
-    },
-  },
-  {
-    slug: 'strands-multi-agent-security-auditing',
-    title: 'Strands: Multi-Agent Security Auditing Pipeline',
-    oneLiner:
-      'A compound AI system with a planner, orchestrator, and specialist sub-agents that audit code for security vulnerabilities under least-privilege tool scoping.',
-    status: 'Ongoing',
-    year: '2026',
-    category: 'Featured',
-    tech: ['Python', 'FastAPI', 'Anthropic API', 'Docker'],
-    github: 'https://github.com/Mahir-Puri/strands',
-    detail: {
-      problem:
-        'Security audits that rely on a single static-analysis pass or a single LLM call miss vulnerabilities that only become apparent once earlier findings are considered together.',
-      why: 'I wanted to see whether a compound AI system, multiple specialized agents supervised by a planner, could audit more thoroughly than a single model call, and whether that process could be evaluated rigorously instead of just eyeballed.',
-      architecture:
-        "A planner and orchestrator coordinate three specialist sub-agents, each scoped to least-privilege tools. A supervisor observes each agent's findings at runtime and revises the plan before the next agent executes, so later agents can act on what earlier ones found.",
-      decision:
-        "Sub-agents are scoped to the minimum tools they need rather than given full access, so a compromised or misbehaving agent can't do more than its specific task requires.",
-      testing:
-        "I'm building a precision/recall/F1 evaluation harness against benchmark repositories with intentionally planted vulnerabilities, using deterministic LLM cassette replay so the same test run produces the same result, plus 50 automated tests enforced through GitHub Actions CI.",
-      learned:
-        "This project is still in progress, so I'm describing the evaluation harness as being built, not as finished results.",
     },
   },
 ]
@@ -281,30 +278,6 @@ export const additionalProjectRows: ProjectRow[] = [
     ],
   },
   {
-    title: 'Security',
-    items: [
-      {
-        slug: 'cybersci-national-cybersecurity-competition',
-        title: 'CyberSci National Cybersecurity Competition',
-        oneLiner:
-          'A national CTF spanning Linux investigation, network recon, cryptography, steganography, OSINT, and reverse engineering.',
-        status: 'Completed',
-        year: '2025',
-        category: 'Security',
-        tech: ['Python', 'Linux', 'Cryptography', 'OSINT', 'Binary Analysis'],
-        github: null,
-        detail: {
-          problem:
-            'CyberSci is a national capture-the-flag competition with challenges across Linux investigation, network reconnaissance, cryptography, steganography, OSINT, and binary reverse engineering, all under time pressure.',
-          decision:
-            'I wrote Python scripts to automate multi-stage decoding tasks instead of working through repetitive steps by hand, which mattered given the time constraints.',
-          outcome:
-            'Completed as a team entry. It was a good test of investigative problem-solving, security fundamentals, and automation under time pressure.',
-        },
-      },
-    ],
-  },
-  {
     title: 'Infrastructure & Tooling',
     items: [
       {
@@ -331,24 +304,34 @@ export const additionalProjectRows: ProjectRow[] = [
     ],
   },
   {
-    title: 'Earlier Builds',
+    title: 'Earlier Work',
     items: [
       {
-        slug: 'studium-uvec',
-        title: 'Studium: Mini Typed Language',
-        oneLiner: 'A Lark (LALR) grammar into an AST visitor interpreter, with a scoped runtime and an --explain mode.',
+        slug: 'marmotsat-ground-station-backend',
+        title: 'MARMOTSat Ground Station Backend',
+        oneLiner:
+          "Binary telemetry processing for UVic's satellite ground station, with offset-based reassembly for fragmented and out-of-order packets.",
         status: 'Completed',
-        year: '2025',
-        category: 'Earlier Builds',
-        tech: ['Python', 'Lark', 'LALR', 'Interpreter', 'CLI'],
-        github: 'https://github.com/Mahir-Puri/Studium-UVEC-2025',
+        year: 'Jan 2025 – Sept 2025',
+        category: 'Earlier Work',
+        tech: ['Python', 'FastAPI', 'Pytest'],
+        github: 'https://github.com/UVicSatelliteDesign/COMP_SLIP-GS',
         detail: {
-          problem: 'Building a small teaching-first interpreter meant handling parsing, scoping, and type coercions clearly enough to explain each step.',
+          problem:
+            'Radio transmissions from the ground station arrive as fragmented, duplicate, incomplete, and out-of-order binary packets that need to be reassembled into complete images and telemetry.',
+          why: "I built this for UVic's satellite engineering team so we could recover usable data from real, imperfect radio passes instead of only clean lab conditions.",
           architecture:
-            'A Lark (LALR) grammar produces a parse tree that becomes an AST, executed by a visitor-based engine with a scoped environment and type checks. Semantics include short-circuit booleans, a modulo operator, and int-to-double coercions.',
+            'A Python backend listens to the ground-station feed, parses raw radio frames, and reconstructs images alongside time-aligned telemetry, with a predictable storage layout for images, CSV telemetry, and metadata.',
           decision:
-            'The --explain flag narrates branches, loops, and assignments as the program runs, which was the actual point of the project: making interpretation legible, not just correct.',
-          learned: 'How much of language design is really about giving useful, specific error messages.',
+            'I designed offset-aware packet reassembly so packets that arrive out of order still land in the correct position in the final image, instead of assuming packets arrive in sequence.',
+          reliability:
+            'Field passes are noisy: packets can be dropped, duplicated, or arrive in the wrong order, so reassembly has to be defensive rather than assuming a clean stream.',
+          testing:
+            'I wrote a pytest suite covering duplicate, incomplete, and out-of-order packet cases using recorded logs and synthetic edge cases, and expanded coverage to cut regressions by 50%.',
+          outcome:
+            'The team can reconstruct images and telemetry from real ground passes, with clear logs for debugging after each pass.',
+          learned:
+            'How much reliability work in an RF pipeline is really about defensive parsing and good logging, not the parsing logic itself.',
         },
       },
     ],
@@ -367,68 +350,99 @@ export interface Experience {
   orgSub: string
   dates: string
   location: string
-  status: 'Incoming' | 'Completed'
+  status: 'Current' | 'Incoming' | 'Completed'
   tech: string[]
   summaryPoints: string[]
   extraPoints: string[]
 }
 
+export const EXPERIENCE_STATUS_STYLE: Record<Experience['status'], string> = {
+  Current: 'border-emerald-400/40 text-emerald-300',
+  Incoming: 'border-cyan-400/40 text-cyan-300',
+  Completed: 'border-[var(--accent)]/40 text-[var(--accent)]',
+}
+
 export const experiences: Experience[] = [
   {
     slug: 'rbc-real-time-payments-cloud',
-    title: 'Returning Software Engineering Co-op',
+    title: 'Software Engineering Co-op',
     org: 'Royal Bank of Canada',
-    orgSub: 'Commercial Core Banking & Payments Technology',
-    dates: 'September 2026 – December 2026',
+    orgSub: 'Real-Time Payments Cloud Team, Commercial Core Banking & Payments Technology',
+    dates: 'September 2026 – Present',
     location: 'Toronto, ON',
-    status: 'Incoming',
-    tech: ['Java', 'Spring Boot', 'OpenShift', 'Payments'],
+    status: 'Current',
+    tech: ['Java', 'Spring Boot', 'ISO 20022', 'React', 'TypeScript', 'AWS S3', 'Docker', 'OpenShift'],
     summaryPoints: [
-      "Selected to return to RBC's Real-Time Payments Cloud Team to support Java and Spring Boot payment APIs on OpenShift within production-critical financial infrastructure.",
-      'Expected to build reusable service components for real-time integrations across payment systems.',
-      'The role emphasizes automated testing, pair programming, peer review, and reliable Agile delivery.',
+      'Built Java and Spring Boot payment APIs with ISO 20022 validation, transaction status mapping, and failure handling, cutting failing payment test scenarios by 80% across 25+ scenarios.',
+      'Built a React and TypeScript dashboard with AWS S3-backed monitoring for transaction activity, failures, and performance. Reporting went from 5 hours to 1, and failed-payment investigations from 30 minutes to 9.',
+      'Containerized services with Docker and automated build, test, and deploy across 4 OpenShift environments, taking releases from 50 minutes to 20.',
     ],
-    extraPoints: [
-      "The team supports RBC's Unified Global Payment Platform and the modernization of Canadian real-time payment infrastructure.",
-    ],
+    extraPoints: [],
   },
   {
     slug: 'rbc-global-security-cyber-tech',
-    title: 'AI & Software Engineer Co-op',
+    title: 'Software Engineer Co-op',
     org: 'Royal Bank of Canada',
-    orgSub: 'Global Security, Cyber Technology Office',
+    orgSub: 'Global Security, Cyber Technology',
     dates: 'January 2026 – April 2026',
     location: 'Toronto, ON',
     status: 'Completed',
-    tech: ['Python', 'PySpark', 'Databricks', 'Delta Lake', 'FastAPI', 'GraphQL', 'SQL'],
+    tech: ['Python', 'PySpark', 'Databricks', 'Delta Lake', 'LangGraph', 'FastAPI', 'GraphQL', 'Terraform'],
     summaryPoints: [
-      'Architected Medallion ETL pipelines on Azure Databricks with PySpark and Delta Lake, integrating 4 enterprise security sources across 500+ applications.',
-      'Root-caused an SCD Type 2 phantom-update defect by tracing Databricks job logs and Delta transaction history.',
-      'Built FastAPI and GraphQL service layers exposing normalized security data; contributed to 69% faster remediation and eliminated 96+ hours of monthly overhead through automated reporting.',
-      'Placed 3rd in the RBC Global Security Student Innovation Challenge, presenting the platform architecture to Directors, Senior Directors, and the Chief Security Officer.',
+      'Merged data from 4 security tools across 500+ applications into one trusted dataset with PySpark and Delta Lake on Azure Databricks, contributing to $1.5M CAD in reduced pentesting vendor costs.',
+      'Designed semantic schemas so a LangChain and LangGraph agent could look up security data quickly. Analysts on 10+ teams now prepare risk summaries in under 5 minutes instead of 5 to 7 hours.',
+      'Replaced manual reporting with Python workflows and validation checks, removing 96+ hours of work a month and contributing to 69% faster vulnerability remediation.',
+      "Won RBC's Global Security Student Innovation Challenge and presented Salus and its $1.5M CAD impact to the Chief Security Officer and senior security leadership.",
     ],
     extraPoints: [
-      'Implemented incremental loading, schema validation, and data-quality gates across the pipeline.',
-      'Designed SQL models tracking vulnerability counts, SLA breaches, and risk scores.',
-      'Served as primary technical contact for 3–4 internal application teams, coordinating data delivery.',
-      'Participated in peer code reviews and documented system behavior in Confluence.',
+      'Built FastAPI and GraphQL services that 45+ security teams use to track application vulnerabilities, overdue remediation deadlines, and risk scores.',
+      'Made pipeline deployments repeatable across 4 environments with Terraform, Docker, and GitHub Actions build, test, and release checks.',
+      'Tracked down an SCD Type 2 phantom-update defect by lining up Databricks job logs against the Delta transaction log. It had passed every pipeline check while corrupting downstream data.',
     ],
+  },
+]
+
+export interface OpenSourceContribution {
+  project: string
+  number: number
+  title: string
+  url: string
+  summary: string
+}
+
+export const openSourceIntro =
+  'Fixes I found and submitted upstream. Both Guava fixes took local stress tests that failed 497 of 500 and 100 of 100 runs down to zero failures.'
+
+export const openSource: OpenSourceContribution[] = [
+  {
+    project: 'Google Guava',
+    number: 8753,
+    title: 'Fix LocalCache count corruption when a stale refresh completes after invalidateAll()',
+    url: 'https://github.com/google/guava/pull/8753',
+    summary: 'A refresh that finished after the cache was cleared could write back into it and leave the entry count wrong.',
+  },
+  {
+    project: 'Google Guava',
+    number: 8756,
+    title: "Don't leave a cache entry stuck loading if storing the loaded value throws",
+    url: 'https://github.com/google/guava/pull/8756',
+    summary: 'If storing a freshly loaded value failed, the entry stayed in the loading state and every later read waited on it.',
+  },
+  {
+    project: 'ClusterFuzz',
+    number: 5544,
+    title: 'Require admin for corpus create/delete on OSS-Fuzz and never reuse an existing corpus',
+    url: 'https://github.com/google/clusterfuzz/pull/5544',
+    summary: 'Closed an authorization gap that let corpus create and delete overwrite bucket permissions. Added 6 handler tests, 3 of which fail without the fix.',
   },
 ]
 
 export const education = {
   school: 'University of Victoria',
-  degree: 'Bachelor of Software Engineering (B.Seng)',
+  degree: 'Bachelor of Software Engineering',
   dates: 'September 2024 – December 2028',
   gpa: '4.0 / 4.0',
-  coursework: [
-    'Data Structures & Algorithms',
-    'Distributed Systems',
-    'Database Systems',
-    'Object-Oriented Design',
-    'Software Testing',
-    'Statistics',
-  ],
+  coursework: ['Data Structures & Algorithms', 'Distributed Systems', 'Operating Systems'],
 }
 
 export interface Recognition {
@@ -438,7 +452,7 @@ export interface Recognition {
 }
 
 export const recognitions: Recognition[] = [
-  { title: '3rd Place', org: 'RBC Global Security Student Innovation Challenge', year: '2026' },
+  { title: 'Winner', org: 'RBC Global Security Student Innovation Challenge', year: '2026' },
   { title: 'Certificate of Achievement', org: 'UVic Mathematics & Statistics', year: '2025' },
   { title: 'Scholarship for Academic Excellence', org: 'University of Victoria', year: '2024' },
 ]
@@ -471,28 +485,20 @@ export interface SkillGroup {
 }
 
 export const skillGroups: SkillGroup[] = [
-  { title: 'Languages', items: ['Python', 'Java', 'Go', 'SQL', 'Bash'] },
+  { title: 'Languages', items: ['Python', 'Java', 'C++', 'Go', 'TypeScript', 'SQL'] },
+  { title: 'Backend & Frontend', items: ['Spring Boot', 'FastAPI', 'GraphQL', 'React', 'PostgreSQL'] },
   {
-    title: 'Backend, APIs & Storage',
-    items: ['FastAPI', 'Spring Boot', 'GraphQL', 'REST APIs', 'PostgreSQL', 'DynamoDB', 'MongoDB', 'MySQL'],
+    title: 'Infrastructure & Testing',
+    items: ['Docker', 'OpenShift', 'Terraform', 'GitHub Actions', 'AWS S3', 'Pytest', 'JUnit', 'Testcontainers'],
   },
   {
-    title: 'Data & Streaming',
-    items: ['Kafka', 'PySpark', 'Azure Databricks', 'Delta Lake', 'ETL/ELT pipelines', 'SCD Type 2', 'Schema validation'],
+    title: 'Data & AI',
+    items: ['PySpark', 'Azure Databricks', 'ETL Pipelines', 'Delta Lake', 'Kafka', 'LangChain', 'LangGraph'],
   },
-  {
-    title: 'Cloud & Infrastructure',
-    items: ['Kubernetes', 'controller-runtime', 'Helm', 'RBAC', 'Docker', 'AWS', 'OpenShift', 'Terraform', 'GitHub Actions'],
-  },
-  {
-    title: 'Testing & Reliability',
-    items: ['Pytest', 'JUnit', 'Testcontainers', 'envtest', 'Integration testing', 'Event-sourced replay', 'Idempotent processing', 'Root-cause analysis'],
-  },
-  { title: 'AI-Assisted Development', items: ['Claude Code', 'Anthropic tool-use agents'] },
 ]
 
 export const currentlyNote =
-  "Right now: building Ballast's scaling logic and Strands' evaluation harness, and getting ready for the Real-Time Payments Cloud Team co-op this fall."
+  "Right now: on RBC's Real-Time Payments Cloud Team through December, and building Ballast's scaling logic on the side."
 
 export const contactInfo = {
   email: 'mahirpuri.17@gmail.com',

@@ -1,6 +1,6 @@
 import { Link, useViewTransitionState } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { experiences } from '../data/content'
+import { experiences, EXPERIENCE_STATUS_STYLE } from '../data/content'
 import { useAppMode } from '../context/AppMode'
 
 function ExperienceCard({
@@ -33,13 +33,9 @@ function ExperienceCard({
           <p className="text-xs text-white/50">{exp.orgSub}</p>
         </div>
         <span
-          className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border ${
-            exp.status === 'Incoming'
-              ? 'border-cyan-400/40 text-cyan-300'
-              : 'border-[var(--accent)]/40 text-[var(--accent)]'
-          }`}
+          className={`shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border ${EXPERIENCE_STATUS_STYLE[exp.status]}`}
         >
-          {exp.status === 'Incoming' ? 'Incoming' : 'Completed'}
+          {exp.status}
         </span>
       </div>
 

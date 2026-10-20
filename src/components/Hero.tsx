@@ -30,8 +30,8 @@ export default function Hero() {
               fail or messages are retried.
             </p>
             <p className="text-white/60 max-w-xl text-sm">
-              After completing a software engineering co-op with RBC Global Security, I am returning to RBC's
-              Real-Time Payments Cloud Team to work on production-critical payment infrastructure.
+              I'm currently a software engineering co-op on RBC's Real-Time Payments Cloud Team, after an earlier
+              co-op with RBC Global Security.
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -89,10 +89,10 @@ export default function Hero() {
             className="aspect-[4/5] md:aspect-square rounded-xl overflow-hidden border border-white/10 bg-black/50 shine"
           >
             <img
-              src="/hero-presenting.jpg"
-              alt="Mahir Puri presenting a project to an audience, gesturing toward a slide"
+              src="/headshot.jpg"
+              alt="Headshot of Mahir Puri"
               className="w-full h-full object-cover"
-              style={{ objectPosition: '50% 22%' }}
+              style={{ objectPosition: '50% 30%' }}
               loading="eager"
               // @ts-expect-error -- lowercase intrinsic attribute; React's camelCase prop isn't recognized on <img> yet
               fetchpriority="high"

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { experiences } from '../data/content'
+import { experiences, EXPERIENCE_STATUS_STYLE } from '../data/content'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 
 export default function ExperienceDetail() {
@@ -36,9 +36,7 @@ export default function ExperienceDetail() {
 
       <div className="mt-4" style={{ viewTransitionName: `experience-card-${exp.slug}` }}>
         <span
-          className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border mb-3 ${
-            exp.status === 'Incoming' ? 'border-cyan-400/40 text-cyan-300' : 'border-[var(--accent)]/40 text-[var(--accent)]'
-          }`}
+          className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border mb-3 ${EXPERIENCE_STATUS_STYLE[exp.status]}`}
         >
           {exp.status}
         </span>

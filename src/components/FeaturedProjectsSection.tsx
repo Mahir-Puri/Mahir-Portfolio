@@ -13,7 +13,7 @@ export default function FeaturedProjectsSection() {
     <div id="projects">
       <Carousel<Project>
         title="Featured Systems"
-        subtitle={recruiterMode ? 'The 3 most relevant to a payments and security background' : "The systems I'm most proud of"}
+        subtitle={recruiterMode ? 'The three I would point you to first' : "The systems I'm most proud of"}
         items={items}
         getKey={(p) => p.slug}
         renderItem={(p) => <Card item={p} />}
