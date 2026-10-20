@@ -56,7 +56,6 @@ export default function ContactSection() {
                   <DownloadIcon /> Download Resume
                 </span>
               </a>
-              <div className="text-xs text-white/50 pt-1">Available for {contactInfo.availability}.</div>
             </div>
           </div>
         </div>

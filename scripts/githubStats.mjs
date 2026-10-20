@@ -1,5 +1,13 @@
 const USERNAME = 'Mahir-Puri'
-const EXCLUDE_REPOS = new Set(['Mahir-Portfolio', 'Mahir-Puri'])
+const EXCLUDE_REPOS = new Set([
+  'Mahir-Portfolio',
+  'Mahir-Puri',
+  // Retired from the portfolio, so keep them out of the live row too.
+  'anchor-runtime',
+  'ballast',
+  'FlowForge',
+  'streamdeck-ops-console',
+])
 const FETCH_TIMEOUT_MS = 8000
 
 const EMPTY_STATS = {

@@ -109,58 +109,6 @@ export const featuredProjects: Project[] = [
     },
   },
   {
-    slug: 'anchor-durable-runtime',
-    title: 'Anchor: Durable Agent Runtime',
-    oneLiner:
-      'A durable runtime for agent workflows that resumes interrupted work without duplicating side effects, using event-sourced replay.',
-    status: 'Completed',
-    year: '2026',
-    category: 'Featured',
-    tech: ['Python', 'FastAPI', 'PostgreSQL', 'DynamoDB', 'SQS'],
-    github: 'https://github.com/Mahir-Puri/anchor-runtime',
-    detail: {
-      problem:
-        'Long-running workflows can be interrupted mid-task by a crash, restart, or timeout. Naive retries risk repeating side effects that already completed.',
-      why: 'I wanted to understand event sourcing and idempotent side-effect handling well enough to build a runtime that survives failure, not just one that works on the happy path.',
-      architecture:
-        'A FastAPI control plane exposes workflow status, replay triggers, and side-effect logs. Two persistence backends are supported: PostgreSQL for local development, and DynamoDB plus SQS for cloud deployment.',
-      decision:
-        'Workflows are event-sourced and side effects are recorded so they are not repeated on replay. That lets an interrupted workflow resume from its event log instead of restarting from scratch.',
-      reliability:
-        'The hard case is a workflow interrupted after a side effect has fired but before that fact is durably recorded. Replay has to reconstruct state without re-triggering that effect.',
-      testing:
-        '69 automated tests cover process termination, replay, and state recovery.',
-      outcome:
-        'Interrupted workflows resume without duplicating completed operations, validated by the test suite above.',
-      learned:
-        'How much design work goes into making "resume" safe, versus just making it possible.',
-    },
-  },
-  {
-    slug: 'ballast-inference-autoscaler',
-    title: 'Ballast: Kubernetes Inference Autoscaler',
-    oneLiner:
-      'A Kubernetes operator that autoscales LLM-serving deployments on pending and in-flight requests per replica, instead of CPU.',
-    status: 'Ongoing',
-    year: '2026',
-    category: 'Featured',
-    tech: ['Go', 'Kubernetes', 'controller-runtime', 'Helm', 'RBAC'],
-    github: 'https://github.com/Mahir-Puri/ballast',
-    detail: {
-      problem:
-        'CPU-based autoscaling does not reflect how LLM inference workloads actually saturate. A replica can sit CPU-idle while its request queue backs up, so CPU-based autoscaling reacts too late.',
-      why: 'I wanted to learn how Kubernetes operators and controllers work by building one that addresses a real scaling problem for inference workloads.',
-      architecture:
-        'A Go operator built on controller-runtime introduces a custom InferenceService CRD. The controller watches pending and in-flight request counts per replica and is being built to drive scaling decisions from that signal instead of CPU, with scale-down stabilization and rolling model updates as the target design.',
-      decision:
-        'I chose per-replica request pressure as the scaling signal instead of CPU or memory, since request queueing is what actually determines whether an LLM-serving replica is saturated.',
-      testing:
-        'envtest integration tests exercise the controller against a real Kubernetes API server. A Docker Compose stack with a FastAPI mock server allows GPU-free local testing without a real model or cluster.',
-      learned:
-        'This project is still in progress, so I am tracking what is implemented versus planned carefully rather than describing the finished design as done.',
-    },
-  },
-  {
     slug: 'adversary-llm-security-harness',
     title: 'Adversary: LLM Security Testing Harness',
     oneLiner:
@@ -200,29 +148,6 @@ export const additionalProjectRows: ProjectRow[] = [
     title: 'Distributed Systems',
     items: [
       {
-        slug: 'distributed-token-bucket-rate-limiter',
-        title: 'Distributed Token Bucket Rate Limiter',
-        oneLiner:
-          "A distributed API rate limiter using an atomic Redis Lua script so concurrent service instances can't overshoot the quota.",
-        status: 'Completed',
-        year: '2026',
-        category: 'Distributed Systems',
-        tech: ['Java', 'Spring Boot', 'Redis', 'Lua', 'Testcontainers'],
-        github: null,
-        detail: {
-          problem:
-            'A rate limiter shared across multiple concurrent service instances needs to check and decrement a quota atomically, or two instances can race and both approve requests that together exceed the limit.',
-          architecture:
-            'A Spring Boot service backs its rate-limiting decisions with a Redis Lua script, using the Lettuce client, so the check-and-decrement happens atomically inside Redis instead of as separate round trips from the application.',
-          decision:
-            'I moved the check-and-decrement logic into a single Lua script executed atomically by Redis, rather than doing a read-then-write from the application, which is the usual source of race conditions in rate limiters.',
-          testing:
-            'Integration tests run against a live Redis instance via Testcontainers rather than a mock, so the atomicity guarantees are tested against real Redis behavior.',
-          outcome:
-            'Zero quota overshoots under 150+ concurrent clients in the load tests I defined.',
-        },
-      },
-      {
         slug: 'shopify-flash-sale-engine',
         title: 'Shopify Flash Sale Engine',
         oneLiner:
@@ -245,60 +170,6 @@ export const additionalProjectRows: ProjectRow[] = [
             'I load-tested the reservation path with simultaneous checkout requests and verified webhook idempotency under duplicate deliveries.',
           outcome:
             'Zero oversells under 150+ simultaneous checkout requests and zero duplicate webhook processing across the test scenarios I ran.',
-        },
-      },
-    ],
-  },
-  {
-    title: 'Backend & Data',
-    items: [
-      {
-        slug: 'flowforge',
-        title: 'FlowForge',
-        oneLiner:
-          'A low-latency C++ engine that flags unusual options sweep and volume-to-open-interest activity, with Python bindings.',
-        status: 'Ongoing',
-        year: '2026',
-        category: 'Backend & Data',
-        tech: ['C++', 'Python', 'pybind11', 'CMake'],
-        github: 'https://github.com/Mahir-Puri/flowforge',
-        detail: {
-          problem:
-            'Spotting unusual options-flow activity (sweeps, abnormal volume relative to open interest) in real time means processing a high-volume stream without allocation overhead getting in the way.',
-          architecture:
-            'A C++ core handles detection on a low-allocation processing path with configurable thresholds, exposed to Python through pybind11 bindings, alongside a benchmark harness.',
-          decision:
-            'Keeping the hot path low-allocation in C++ and exposing it to Python via bindings, rather than writing the whole thing in Python, was a deliberate tradeoff between iteration speed and processing overhead.',
-          testing:
-            'Unit tests cover threshold boundaries, zero open-interest cases, ratio edge cases, and minimum-size conditions.',
-          learned:
-            'Benchmarking is still in progress, so I am not publishing performance numbers until that work is complete.',
-        },
-      },
-    ],
-  },
-  {
-    title: 'Infrastructure & Tooling',
-    items: [
-      {
-        slug: 'streamdeck-operations-console',
-        title: 'Streamdeck: Real-Time Operations Console',
-        oneLiner:
-          'A real-time operations dashboard visualizing streaming system activity and latency distributions across payments, commerce, and telemetry.',
-        status: 'Ongoing',
-        year: '2026',
-        category: 'Infrastructure & Tooling',
-        tech: ['React', 'TypeScript', 'Vite', 'Three.js', 'WebSockets'],
-        github: null,
-        detail: {
-          problem:
-            'Understanding how a streaming system is behaving in real time (latency, event movement, reconnects) is hard to reason about from logs alone.',
-          architecture:
-            'A React and TypeScript frontend built with Vite renders hand-drawn p50, p95, and p99 latency charts and visualizes event movement, connected over WebSockets.',
-          decision:
-            'Rendering loops are kept separate from React state, and events are modeled with discriminated unions, so high-frequency updates do not fight the component render cycle.',
-          reliability:
-            'The dashboard has to handle reconnects and replay gracefully, since a dropped WebSocket connection should not lose or duplicate the operational picture it is showing.',
         },
       },
     ],
@@ -497,13 +368,15 @@ export const skillGroups: SkillGroup[] = [
   },
 ]
 
-export const currentlyNote =
-  "Right now: on RBC's Real-Time Payments Cloud Team through December, and building Ballast's scaling logic on the side."
+export const aboutParagraphs = [
+  "I grew up in India and moved to Canada to study at UVic. Leaving home meant figuring a lot of things out on my own, from the small stuff to the big decisions, and it made me much more comfortable walking into rooms where I don't know anyone yet.",
+  "Back home I spent five years teaching kids through PRAYAS. It stuck with me more than almost anything else I've done, and it's a big part of why I care about explaining things clearly. Here in Victoria I help out with Sewa UVic, which has been a good way to find a bit of home away from it.",
+  "When I'm not at a keyboard, I'm usually playing drums or guitar, out on a cricket pitch or a squash court, writing a poem, or slowly working on my French. I'm still the same curious kid who wanted to know how things work. These days I just get to build some of them.",
+]
 
 export const contactInfo = {
   email: 'mahirpuri.17@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mahir-puri/',
   github: 'https://github.com/Mahir-Puri',
-  availability: 'Winter 2027 software engineering internships',
-  message: "I'm looking for Winter 2027 software engineering internships. If my experience looks relevant to your team, I'd love to talk.",
+  message: "If my work looks relevant to your team, I'd love to talk.",
 }

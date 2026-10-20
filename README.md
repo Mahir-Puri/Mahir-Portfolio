@@ -19,7 +19,7 @@ npm run dev
 - Professional Experience section (cards, expandable to full detail pages)
 - Featured Projects + categorized Additional Projects rows, each with a structured detail page (problem, architecture, engineering decisions, testing, outcome, what I learned)
 - A hand-drawn architecture diagram on the RTPN detail page, showing the actual ledger/Kafka/dead-letter flow
-- **Recruiter Mode**: condenses the page to the highest-signal content (GPA, availability, resume, and the 3 most relevant projects) and reduces decorative motion
+- **Recruiter Mode**: condenses the page to the highest-signal content (GPA, graduation date, resume, and the 3 most relevant projects) and reduces decorative motion
 - Command palette (press `/` or `Cmd+K` / `Ctrl+K`) for jumping to any section or project
 - Per-route page titles and Open Graph tags on project and experience detail pages
 - A print stylesheet, since portfolios get printed more often than you'd expect

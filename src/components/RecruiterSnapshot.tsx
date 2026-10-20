@@ -29,7 +29,6 @@ export default function RecruiterSnapshot() {
           <span>{education.school}</span>
           <span>GPA {education.gpa}</span>
           <span>Graduating Dec. 2028</span>
-          <span>Available: {contactInfo.availability}</span>
         </div>
 
         {hasActivity && (
