@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import './styles.css'
 import App from './App'
 import ProjectDetail from './pages/ProjectDetail'
@@ -13,6 +14,7 @@ function RootLayout() {
     <>
       <Outlet />
       <CommandPalette />
+      <Analytics />
     </>
   )
 }

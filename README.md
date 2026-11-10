@@ -40,6 +40,18 @@ npm run build
 npm run preview
 ```
 
+## Visitor analytics
+Vercel Web Analytics is mounted in the shared root layout to collect page views across the portfolio, including client-side navigation to detail pages.
+
+To activate it on the live site:
+1. In the Vercel dashboard, open Analytics, select this portfolio's project, and click Enable.
+2. Deploy the updated code to that same Vercel project after enabling analytics.
+3. Visit `https://www.mahirpuri.com`, then check the project's Analytics dashboard after a few minutes. If the visit is missing, retry with any analytics-blocking browser extensions disabled.
+
+The custom domain uses the same project's analytics; no separate tracking ID is needed. Data starts collecting after activation and deployment, and cannot identify a visitor's employer or recover earlier visits.
+
+Setup reference: https://vercel.com/docs/analytics/quickstart
+
 ## Tech
 - React + TypeScript + Vite
 - TailwindCSS
