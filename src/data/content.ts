@@ -145,31 +145,33 @@ export interface ProjectRow {
 
 export const additionalProjectRows: ProjectRow[] = [
   {
-    title: 'Distributed Systems',
+    title: 'Backend & Data',
     items: [
       {
-        slug: 'shopify-flash-sale-engine',
-        title: 'Shopify Flash Sale Engine',
+        slug: 'cartproof',
+        title: 'CartProof: Promotion Rule Testing',
         oneLiner:
-          'A concurrency-focused commerce backend that prevents overselling during flash-sale traffic using atomic Redis reservations.',
+          'A Rails app that finds the smallest cart where two promotion policies charge different prices, then explains the difference with itemized receipts.',
         status: 'Completed',
         year: '2026',
-        category: 'Distributed Systems',
-        tech: ['Ruby on Rails', 'Redis', 'Lua', 'Sidekiq', 'PostgreSQL'],
-        github: 'https://github.com/Mahir-Puri/shopify-flash-sale-engine',
+        category: 'Backend & Data',
+        tech: ['Ruby', 'Ruby on Rails', 'SQLite', 'Shopify GraphQL API'],
+        github: 'https://github.com/Mahir-Puri/CartProof',
         detail: {
           problem:
-            'Flash sales create a burst of concurrent checkout requests for limited inventory, which is exactly the condition where naive stock checks let a store oversell.',
+            'A promotion can look right but charge the wrong amount when discount combinations and order minimums interact. Merchants need a concrete cart that exposes the mistake before launching the offer.',
+          why:
+            'I wanted to apply my experience with payment validation and failure scenarios to commerce, while making the pricing result understandable to a merchant and the reasoning easy for a developer to inspect.',
           architecture:
-            'A Rails 7 backend uses an atomic Redis Lua reservation path for inventory holds, a stateless service design, HMAC-verified webhooks, and idempotent ingestion so retried webhook deliveries do not get processed twice.',
+            'Rails handles forms, rendering, and SQLite persistence for catalogs and saved scenarios. A plain Ruby engine prices each cart under the expected and proposed policies, returning itemized receipts and decision traces. A bounded search finds counterexamples, and an optional read-only Shopify importer loads CAD catalogs.',
           decision:
-            'Inventory reservations happen through a single atomic Lua script in Redis rather than a database row lock, since it holds up better under high concurrent request volume.',
+            'I chose exhaustive search within explicit limits so the minimum can be checked: fewest units first, then lowest merchandise subtotal, then a deterministic tie-break. The search finishes an entire unit-count tier before claiming a minimal result and reports incomplete coverage if it hits the work cap.',
           reliability:
-            'Retried webhooks are a normal part of how commerce platforms behave under load, so ingestion has to be idempotent or the same order event can be processed more than once.',
+            'Prices use integer cents and percentages use basis points, with explicit rounding and discount caps. Duplicate cart lines are merged before pricing. Catalog imports validate every page before committing a transaction, preserving the previous catalog if an import fails.',
           testing:
-            'I load-tested the reservation path with simultaneous checkout requests and verified webhook idempotency under duplicate deliveries.',
+            '27 tests and 367 assertions cover rounding, eligibility boundaries, receipt reconciliation, search ordering, interrupted searches, policy edits, and import failures. Shopify imports are tested with fixtures; a live store import has not been verified.',
           outcome:
-            'Zero oversells under 150+ simultaneous checkout requests and zero duplicate webhook processing across the test scenarios I ran.',
+            'The demo finds an $80 hoodie and a $24 beanie that cost $84 under the expected policy but $64 under the proposed policy. Changing when the order minimum is checked removes the discrepancy across all 420 carts in the default search space. Results apply only within the searched limits; this is a local merchandise-pricing simulation, not Shopify Checkout.',
         },
       },
     ],
