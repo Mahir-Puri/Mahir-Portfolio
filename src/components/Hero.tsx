@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion'
 import { useAppMode } from '../context/AppMode'
+import RecruiterSnapshot from './RecruiterSnapshot'
 import { contactInfo } from '../data/content'
 import { GitHubIcon, LinkedInIcon, MailIcon } from './icons'
 
 export default function Hero() {
-  const { reduceMotion } = useAppMode()
+  const { recruiterMode, reduceMotion } = useAppMode()
 
   return (
     <section className="relative px-4 md:px-8 pt-8">
@@ -12,7 +13,7 @@ export default function Hero() {
         <div className="relative z-10 grid md:grid-cols-2 gap-6 md:gap-10 p-6 md:p-10 items-center">
           <div className="space-y-4 md:space-y-6">
             <span className="inline-block text-xs font-bold tracking-[0.2em] text-[var(--accent)]">
-              SOFTWARE ENGINEERING · UNIVERSITY OF VICTORIA
+              {recruiterMode ? 'RECRUITER VIEW · SOFTWARE ENGINEERING' : 'SOFTWARE ENGINEERING · UNIVERSITY OF VICTORIA'}
             </span>
 
             <motion.h1
@@ -24,25 +25,29 @@ export default function Hero() {
               Hi, I’m Mahir Puri.
             </motion.h1>
 
-            <p className="text-white/80 max-w-xl">
-              After my first co-op on the security team at Royal Bank of Canada (RBC), I accepted a return offer to work on real-time payments.
-            </p>
-            <p className="text-white/60 max-w-xl text-sm">
-              Outside of work, I like building backend projects and contributing to open source. I’ve submitted fixes to Google’s Guava and ClusterFuzz projects.
-            </p>
+            {recruiterMode ? <RecruiterSnapshot /> : (
+              <>
+                <p className="text-white/80 max-w-xl">
+                  After my first co-op on the security team at Royal Bank of Canada (RBC), I accepted a return offer to work on real-time payments.
+                </p>
+                <p className="text-white/60 max-w-xl text-sm">
+                  Outside of work, I like building backend projects and contributing to open source. I’ve submitted fixes to Google’s Guava and ClusterFuzz projects.
+                </p>
+              </>
+            )}
 
             <div className="flex flex-wrap gap-3">
               <a
                 href="#experience"
                 className="shine inline-flex items-center gap-2 bg-[var(--accent)] px-4 py-2 rounded-md font-semibold shadow-glow"
               >
-                View Experience
+                {recruiterMode ? 'Co-op highlights ↓' : 'View Experience'}
               </a>
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-md border border-white/10 hover:border-white/30"
               >
-                Explore Projects
+                {recruiterMode ? 'Selected projects' : 'Explore Projects'}
               </a>
               <a
                 href="/resume.pdf"

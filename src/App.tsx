@@ -14,11 +14,10 @@ import EducationSection from './components/EducationSection'
 import CommunitySection from './components/CommunitySection'
 import AboutSection from './components/AboutSection'
 import ContactSection from './components/ContactSection'
-import RecruiterSnapshot from './components/RecruiterSnapshot'
 import Footer from './components/Footer'
 
 function AppShell() {
-  const { recruiterMode, reduceMotion } = useAppMode()
+  const { reduceMotion } = useAppMode()
   const location = useLocation()
 
   useEffect(() => {
@@ -33,7 +32,7 @@ function AppShell() {
       <Navbar />
 
       <div className="relative z-10">
-        {recruiterMode ? <RecruiterSnapshot /> : <Hero />}
+        <Hero />
 
         <ExperienceSection />
         <OpenSourceSection />
