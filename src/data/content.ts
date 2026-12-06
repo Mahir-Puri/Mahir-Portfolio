@@ -33,7 +33,7 @@ export const featuredProjects: Project[] = [
     slug: 'bidforge-ad-bidding-simulator',
     title: 'BidForge: Real-Time Ad Bidding Simulator',
     oneLiner:
-      'A C++ bidding server and a Go auction simulator for testing ad selection under budget limits, without letting a campaign overspend.',
+      "Can two ads spend the same last dollar? I built an auction to find out.",
     status: 'Completed',
     year: '2026',
     category: 'Featured',
@@ -42,24 +42,24 @@ export const featuredProjects: Project[] = [
     recruiterPriority: true,
     detail: {
       problem:
-        'An ad server has to pick a winner for every request while never letting a campaign spend past its budget, even when many requests hit the same campaign at once.',
+        "Imagine two bids come in at once. Each one fits the remaining budget on its own. Together they cost too much.",
       architecture:
-        'A C++17 bidding server selects ads for incoming requests. A Go simulator drives it with 1,000 auctions per run so budget behavior can be checked end to end instead of one request at a time.',
+        "I wrote the bidding server in C++ and a simulator in Go that sends it 1,000 auctions per run.",
       decision:
         'Campaign matching started as a full scan over every campaign. I replaced it with a category index, so a request only looks at campaigns in its own category.',
       reliability:
-        'Budget checks have to hold under concurrency. Two requests racing for the same campaign can both win and push it over budget if the check and the spend are not handled together.',
+        "The server has to check and charge the budget in one step. Otherwise, both bids can see that last dollar as available.",
       testing:
         'I ran 64 concurrent requests against the server and checked every campaign against its budget afterward, and benchmarked matching with 1,000 campaigns across 100 categories.',
       outcome:
-        'No overspending in the concurrency tests, and campaign matching ran 97% faster than the full scan in local benchmarks.',
+        "Every campaign stayed within budget in my tests. In my local benchmark, matching took 97% less time with the category index.",
     },
   },
   {
     slug: 'strands-multi-agent-security-auditing',
     title: 'Strands: Multi-Agent Security Auditing Pipeline',
     oneLiner:
-      'A security auditing pipeline where three specialist agents look for vulnerabilities and a supervisor rewrites the plan as findings come in.',
+      "I gave three AI reviewers a codebase with 11 hidden security bugs.",
     status: 'Completed',
     year: '2026',
     category: 'Featured',
@@ -68,23 +68,23 @@ export const featuredProjects: Project[] = [
     recruiterPriority: true,
     detail: {
       problem:
-        'A single pass of static analysis or a single model call misses vulnerabilities that only show up once earlier findings are put together.',
-      why: 'I wanted to know whether a few narrow agents with a supervisor could audit code more thoroughly than one general call, and I wanted a real number for it instead of a demo.',
+        "Sometimes one finding only makes sense once you’ve seen another piece of the code. I wanted reviewers to be able to follow those clues.",
+      why: "I wanted to measure how many real bugs the reviewers found and how often they raised a false alarm.",
       architecture:
-        "Three specialist agents each investigate one class of problem. A supervisor reads each agent's findings as they arrive and updates the investigation plan before the next agent runs.",
+        "Each reviewer looks for a different kind of bug. A supervisor reads the findings and decides what the next reviewer should check.",
       decision:
         'Each agent only gets the tools its job needs. A misbehaving agent can do less damage, and its output is easier to reason about.',
       testing:
         'I scored it with precision, recall, and F1 against 11 vulnerabilities planted across 3 repositories. Model calls are recorded and replayed, so the 50 automated tests give the same result every run.',
       learned:
-        'Evaluation was most of the work. Without replayable runs, every change to a prompt was a guess.',
+        "Recording the model responses let me run the same test twice. That made it much easier to tell whether a change actually helped.",
     },
   },
   {
     slug: 'rtpn-payments-network',
     title: 'RTPN: Real-Time Payments Network Simulator',
     oneLiner:
-      'A simulated real-time payments network with a double-entry ledger, a Kafka message rail, and a read-only AI agent for querying settlement state.',
+      "A payment can arrive twice. The money should move once.",
     status: 'Completed',
     year: '2026',
     category: 'Featured',
@@ -93,26 +93,26 @@ export const featuredProjects: Project[] = [
     recruiterPriority: true,
     detail: {
       problem:
-        'Payment rails have to guarantee balance correctness even when requests arrive concurrently from multiple institutions and messages get retried.',
-      why: 'I wanted to understand how real-time gross settlement systems stay consistent under concurrent load, and how message queues get used safely in financial infrastructure.',
+        "A bank might retry a transfer while the first request is still going through. Both messages refer to the same money.",
+      why: "I wanted to see what it takes for two banks to agree on a balance when each is processing other payments at the same time.",
       architecture:
-        'A Spring Boot service exposes payment endpoints backed by a double-entry ledger in PostgreSQL. A Kafka message rail carries payment events between simulated institutions, with consumer retries and dead-letter handling for messages that repeatedly fail. A read-only AI operations agent built with Anthropic tool-use lets engineers query payment state in plain language without touching the settlement write path.',
+        "Kafka carries messages between the simulated banks. A Spring Boot service records both sides of each transfer in PostgreSQL. A read-only assistant lets me ask what happened to a payment.",
       decision:
-        'Debit and credit entries are idempotency-keyed, so a retried or duplicated message cannot double-apply a payment. That preserves balance invariants under concurrent requests.',
+        "I give each payment its own key. If a bank sends it again, the service can recognize the transfer and avoid charging the account twice.",
       reliability:
-        'Concurrent multi-institution traffic can interleave in ways that risk double-processing or lost updates. The idempotency-keyed ledger and the Kafka retry and dead-letter path are meant to catch and isolate that class of failure.',
+        "When a message keeps failing, it goes into a separate queue. That gives me a place to investigate it.",
       testing:
-        'I built a Python simulator that generates concurrent multi-institution traffic and checks reconciliation after each run.',
-      outcome: 'Zero ledger inconsistencies across the test runs I defined.',
+        "I wrote a Python simulator that sends transfers from several banks at once, then checks the balances.",
+      outcome: "The accounts balanced at the end of every test run.",
       learned:
-        'How much of "correctness" in a payments system comes down to idempotency keys and retry design, not the happy path.',
+        "The tricky part was deciding what a bank could safely try again after something failed.",
     },
   },
   {
     slug: 'adversary-llm-security-harness',
     title: 'Adversary: LLM Security Testing Harness',
     oneLiner:
-      '19 automated security probes across six attack categories, scored by an injection-hardened LLM judge with severity-gated CI.',
+      "I wrote 19 security checks for apps that use language models.",
     status: 'Completed',
     year: '2026',
     category: 'Featured',
@@ -120,20 +120,20 @@ export const featuredProjects: Project[] = [
     github: 'https://github.com/Mahir-Puri/adversary',
     detail: {
       problem:
-        'LLM-integrated applications can be vulnerable to prompt injection, data exfiltration, jailbreaks, tool misuse, and system-prompt leakage, and these failure modes are easy to miss with manual testing.',
-      why: 'I wanted a repeatable way to test for these failure modes automatically, as part of CI, instead of one-off manual red-teaming.',
+        "A chatbot can reveal private information or use a tool in an unexpected way. It’s easy to miss one of those cases when testing by hand.",
+      why: "I wanted to rerun the same checks whenever the app changed.",
       architecture:
-        'A harness runs 19 automated probes across six attack categories against a target LLM integration, then scores responses using an LLM-as-judge.',
+        "The checks cover six kinds of security issue. A second language model reads the responses and scores them.",
       decision:
-        'The judge itself had to be hardened against injection, since a judge that can be manipulated by the same attacks it is scoring is not trustworthy.',
+        "The model doing the scoring also reads untrusted text. I had to account for that when designing the judge.",
       reliability:
-        'A judge that is not calibrated against human labels can systematically over- or under-report vulnerabilities, so I calibrated it against human-labeled examples before trusting its output.',
+        "I compared the scores with human judgments to see where the model was too strict or too lenient.",
       testing:
-        "The judge's outputs were checked against human labels, and CI is severity-gated so a merge is blocked when probes surface high-severity findings.",
+        "The checks run in GitHub Actions. A high-severity finding blocks the merge.",
       outcome:
-        '100% detection on the defined injected test set. That is a test-set result, not a general security guarantee.',
+        "It caught every issue I deliberately introduced in this test set.",
       learned:
-        'How much of practical LLM security testing is judge design and calibration, not just writing attack prompts.',
+        "Writing a test was often easier than deciding what should count as a failure.",
     },
   },
 ]
@@ -151,7 +151,7 @@ export const additionalProjectRows: ProjectRow[] = [
         slug: 'cartproof',
         title: 'CartProof: Promotion Rule Testing',
         oneLiner:
-          'A Rails app that finds the smallest cart where two promotion policies charge different prices, then explains the difference with itemized receipts.',
+          "Same hoodie, same beanie. Why does one receipt come out $20 higher?",
         status: 'Completed',
         year: '2026',
         category: 'Backend & Data',
@@ -159,19 +159,19 @@ export const additionalProjectRows: ProjectRow[] = [
         github: 'https://github.com/Mahir-Puri/CartProof',
         detail: {
           problem:
-            'A promotion can look right but charge the wrong amount when discount combinations and order minimums interact. Merchants need a concrete cart that exposes the mistake before launching the offer.',
+            "A store can get two different totals depending on whether it checks the minimum spend before or after a discount.",
           why:
-            'I wanted to apply my experience with payment validation and failure scenarios to commerce, while making the pricing result understandable to a merchant and the reasoning easy for a developer to inspect.',
+            "I wanted someone testing a sale to see exactly which items would ring up at the wrong price.",
           architecture:
-            'Rails handles forms, rendering, and SQLite persistence for catalogs and saved scenarios. A plain Ruby engine prices each cart under the expected and proposed policies, returning itemized receipts and decision traces. A bounded search finds counterexamples, and an optional read-only Shopify importer loads CAD catalogs.',
+            "The Ruby pricing code runs both sets of rules and prints two itemized receipts. Rails saves the catalog and test cases in SQLite. A read-only importer can load a Canadian-dollar catalog from Shopify.",
           decision:
-            'I chose exhaustive search within explicit limits so the minimum can be checked: fewest units first, then lowest merchandise subtotal, then a deterministic tie-break. The search finishes an entire unit-count tier before claiming a minimal result and reports incomplete coverage if it hits the work cap.',
+            "I start with the fewest items, then compare prices. The app only calls a cart the smallest after checking every cart of that size. If it hits its search limit first, it marks the search incomplete.",
           reliability:
-            'Prices use integer cents and percentages use basis points, with explicit rounding and discount caps. Duplicate cart lines are merged before pricing. Catalog imports validate every page before committing a transaction, preserving the previous catalog if an import fails.',
+            "I calculate prices in whole cents. The importer checks every page before replacing a catalog, so a failed import leaves the old one available.",
           testing:
-            '27 tests and 367 assertions cover rounding, eligibility boundaries, receipt reconciliation, search ordering, interrupted searches, policy edits, and import failures. Shopify imports are tested with fixtures; a live store import has not been verified.',
+            "I wrote 27 tests with 367 checks for things like rounding, minimum spends and interrupted searches. I tested the Shopify importer with saved examples. A live store import is still unverified.",
           outcome:
-            'The demo finds an $80 hoodie and a $24 beanie that cost $84 under the expected policy but $64 under the proposed policy. Changing when the order minimum is checked removes the discrepancy across all 420 carts in the default search space. Results apply only within the searched limits; this is a local merchandise-pricing simulation, not Shopify Checkout.',
+            "In the demo, an $80 hoodie and a $24 beanie ring up at either $84 or $64. Once both rules check the minimum spend at the same point, all 420 carts in the local simulation agree.",
         },
       },
     ],
@@ -183,7 +183,7 @@ export const additionalProjectRows: ProjectRow[] = [
         slug: 'marmotsat-ground-station-backend',
         title: 'MARMOTSat Ground Station Backend',
         oneLiner:
-          "Binary telemetry processing for UVic's satellite ground station, with offset-based reassembly for fragmented and out-of-order packets.",
+          "I pieced satellite photos back together from scrambled radio packets.",
         status: 'Completed',
         year: 'Jan 2025 – Sept 2025',
         category: 'Earlier Work',
@@ -191,20 +191,20 @@ export const additionalProjectRows: ProjectRow[] = [
         github: 'https://github.com/UVicSatelliteDesign/COMP_SLIP-GS',
         detail: {
           problem:
-            'Radio transmissions from the ground station arrive as fragmented, duplicate, incomplete, and out-of-order binary packets that need to be reassembled into complete images and telemetry.',
-          why: "I built this for UVic's satellite engineering team so we could recover usable data from real, imperfect radio passes instead of only clean lab conditions.",
+            "A satellite photo comes down in pieces. Some arrive twice, some arrive late, and some never reach the ground station.",
+          why: "I built this for the University of Victoria satellite team so we could recover pictures and sensor readings from real radio passes.",
           architecture:
-            'A Python backend listens to the ground-station feed, parses raw radio frames, and reconstructs images alongside time-aligned telemetry, with a predictable storage layout for images, CSV telemetry, and metadata.',
+            "My Python service reads the radio feed, rebuilds each image, and saves it alongside sensor readings from the same time.",
           decision:
-            'I designed offset-aware packet reassembly so packets that arrive out of order still land in the correct position in the final image, instead of assuming packets arrive in sequence.',
+            "Each piece carries its position in the image. I used that position to put it in place even when it arrived late.",
           reliability:
-            'Field passes are noisy: packets can be dropped, duplicated, or arrive in the wrong order, so reassembly has to be defensive rather than assuming a clean stream.',
+            "The receiver also has to handle duplicates and incomplete packets during a noisy pass.",
           testing:
             'I wrote a pytest suite covering duplicate, incomplete, and out-of-order packet cases using recorded logs and synthetic edge cases, and expanded coverage to cut regressions by 50%.',
           outcome:
             'The team can reconstruct images and telemetry from real ground passes, with clear logs for debugging after each pass.',
           learned:
-            'How much reliability work in an RF pipeline is really about defensive parsing and good logging, not the parsing logic itself.',
+            "Keeping a log of what actually arrived made a broken image much easier to explain.",
         },
       },
     ],
@@ -239,31 +239,31 @@ export const experiences: Experience[] = [
   {
     slug: 'rbc-real-time-payments-cloud',
     title: 'Software Engineering Co-op',
-    org: 'Royal Bank of Canada',
+    org: 'Royal Bank of Canada (RBC)',
     orgSub: 'Real-Time Payments Cloud Team, Commercial Core Banking & Payments Technology',
     dates: 'September 2026 – Present',
     location: 'Toronto, ON',
     status: 'Current',
     tech: ['Java', 'Spring Boot', 'ISO 20022', 'React', 'TypeScript', 'AWS S3', 'Docker', 'OpenShift'],
     summaryPoints: [
-      'Built Java and Spring Boot payment APIs with ISO 20022 validation, transaction status mapping, and failure handling, cutting failing payment test scenarios by 80% across 25+ scenarios.',
-      'Built a React and TypeScript dashboard with AWS S3-backed monitoring for transaction activity, failures, and performance. Reporting went from 5 hours to 1, and failed-payment investigations from 30 minutes to 9.',
-      'Containerized services with Docker and automated build, test, and deploy across 4 OpenShift environments, taking releases from 50 minutes to 20.',
+      'I wrote Java services that check incoming payment messages and report what happened to each transfer. Across 25+ test scenarios, the number of failing cases fell by 80%.',
+      'When a payment failed, the team used to spend 30 minutes figuring out why. With the dashboard I built, that took 9 minutes. Reporting time also dropped from 5 hours to 1.',
+      'I automated the steps to build, test, and release our services across four OpenShift environments. A release went from 50 minutes to 20.',
     ],
     extraPoints: [],
   },
   {
     slug: 'rbc-global-security-cyber-tech',
     title: 'Software Engineer Co-op',
-    org: 'Royal Bank of Canada',
+    org: 'Royal Bank of Canada (RBC)',
     orgSub: 'Global Security, Cyber Technology',
     dates: 'January 2026 – April 2026',
     location: 'Toronto, ON',
     status: 'Completed',
     tech: ['Python', 'PySpark', 'Databricks', 'Delta Lake', 'LangGraph', 'FastAPI', 'GraphQL', 'Terraform'],
     summaryPoints: [
-      'Merged data from 4 security tools across 500+ applications into one trusted dataset with PySpark and Delta Lake on Azure Databricks, contributing to $1.5M CAD in reduced pentesting vendor costs.',
-      'Designed semantic schemas so a LangChain and LangGraph agent could look up security data quickly. Analysts on 10+ teams now prepare risk summaries in under 5 minutes instead of 5 to 7 hours.',
+      'I brought four security tools’ data together so the team could see risks across 500+ apps in one place. That work helped RBC save $1.5M CAD on external security testing.',
+      'I organized the data so an AI assistant could look up risks for analysts on 10+ teams. A summary that used to take 5 to 7 hours took under 5 minutes.',
       'Replaced manual reporting with Python workflows and validation checks, removing 96+ hours of work a month and contributing to 69% faster vulnerability remediation.',
       "Won RBC's Global Security Student Innovation Challenge and presented Salus and its $1.5M CAD impact to the Chief Security Officer and senior security leadership.",
     ],
@@ -284,29 +284,29 @@ export interface OpenSourceContribution {
 }
 
 export const openSourceIntro =
-  'Fixes I found and submitted upstream. Both Guava fixes took local stress tests that failed 497 of 500 and 100 of 100 runs down to zero failures.'
+  'I submitted two fixes for bugs in Guava’s cache and one for a permissions issue in ClusterFuzz. Here’s what went wrong in each case.'
 
 export const openSource: OpenSourceContribution[] = [
   {
     project: 'Google Guava',
     number: 8753,
-    title: 'Fix LocalCache count corruption when a stale refresh completes after invalidateAll()',
+    title: 'Why did an empty cache have the wrong count?',
     url: 'https://github.com/google/guava/pull/8753',
-    summary: 'A refresh that finished after the cache was cleared could write back into it and leave the entry count wrong.',
+    summary: 'A refresh could finish after the cache was cleared and throw off its count. My local test failed 497 times in 500 runs before the fix and passed all 500 afterward.',
   },
   {
     project: 'Google Guava',
     number: 8756,
-    title: "Don't leave a cache entry stuck loading if storing the loaded value throws",
+    title: "What left a cache entry stuck loading?",
     url: 'https://github.com/google/guava/pull/8756',
-    summary: 'If storing a freshly loaded value failed, the entry stayed in the loading state and every later read waited on it.',
+    summary: 'If saving a value failed, the next reader could wait forever. The bug showed up in all 100 local test runs. After the fix, all 100 passed.',
   },
   {
     project: 'ClusterFuzz',
     number: 5544,
-    title: 'Require admin for corpus create/delete on OSS-Fuzz and never reuse an existing corpus',
+    title: 'Who can change a collection of test files?',
     url: 'https://github.com/google/clusterfuzz/pull/5544',
-    summary: 'Closed an authorization gap that let corpus create and delete overwrite bucket permissions. Added 6 handler tests, 3 of which fail without the fix.',
+    summary: 'Creating or deleting a collection could overwrite its storage permissions. I submitted a fix and added six tests, including three that catch the old behavior.',
   },
 ]
 
@@ -339,7 +339,7 @@ export interface CommunityItem {
 export const community: CommunityItem[] = [
   {
     title: 'RBC Technology and Operations Community Lead',
-    description: 'Helped organize and lead community engagement within RBC Technology and Operations.',
+    description: 'I helped bring people in Technology and Operations together for community activities.',
   },
   {
     title: 'Sewa UVic Student Management Committee',
@@ -348,7 +348,7 @@ export const community: CommunityItem[] = [
   {
     title: 'PRAYAS Volunteer Educator',
     period: '2019 – 2024',
-    description: 'Taught underprivileged children, with a focus on consistency, patience, and making learning accessible.',
+    description: 'I spent five years teaching kids in India through PRAYAS.',
   },
 ]
 
@@ -371,14 +371,14 @@ export const skillGroups: SkillGroup[] = [
 ]
 
 export const aboutParagraphs = [
-  "I grew up in India and moved to Canada to study at UVic. Leaving home meant figuring a lot of things out on my own, from the small stuff to the big decisions, and it made me much more comfortable walking into rooms where I don't know anyone yet.",
-  "Back home I spent five years teaching kids through PRAYAS. It stuck with me more than almost anything else I've done, and it's a big part of why I care about explaining things clearly. Here in Victoria I help out with Sewa UVic, which has been a good way to find a bit of home away from it.",
-  "When I'm not at a keyboard, I'm usually playing drums or guitar, out on a cricket pitch or a squash court, writing a poem, or slowly working on my French. I'm still the same curious kid who wanted to know how things work. These days I just get to build some of them.",
+  "I grew up in India and moved to Canada to study at UVic. Moving meant walking into a lot of rooms where I didn’t know anyone. Helping out with Sewa UVic made Victoria feel more like home.",
+  "Back in India, I taught kids through PRAYAS for five years. Teaching got me into the habit of trying a different explanation when the first one didn’t click.",
+  "Outside of school and work, I play drums and guitar. I also like cricket, squash, writing poems, and slowly working on my French.",
 ]
 
 export const contactInfo = {
   email: 'mahirpuri.17@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mahir-puri/',
   github: 'https://github.com/Mahir-Puri',
-  message: "If my work looks relevant to your team, I'd love to talk.",
+  message: "Have a question about a project or an internship in mind? I’d love to hear from you.",
 }

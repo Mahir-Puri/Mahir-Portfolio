@@ -12,7 +12,7 @@ export default function Hero() {
         <div className="relative z-10 grid md:grid-cols-2 gap-6 md:gap-10 p-6 md:p-10 items-center">
           <div className="space-y-4 md:space-y-6">
             <span className="inline-block text-xs font-bold tracking-[0.2em] text-[var(--accent)]">
-              SOFTWARE ENGINEER
+              SOFTWARE ENGINEERING STUDENT
             </span>
 
             <motion.h1
@@ -21,17 +21,16 @@ export default function Hero() {
               transition={{ duration: reduceMotion ? 0 : undefined }}
               className="text-3xl md:text-5xl font-extrabold leading-tight"
             >
-              I build the systems behind the screen.
+              Hi, I’m Mahir Puri.
             </motion.h1>
 
             <p className="text-white/80 max-w-xl">
-              I'm Mahir Puri, a Software Engineering student at UVic with a 4.0 GPA. I enjoy building reliable
-              software, from backend APIs and data pipelines to distributed systems that recover when processes
-              fail or messages are retried.
+              I study software engineering at the University of Victoria. What happens if a bank sends the same payment twice?
+              I built a small payment network to try it out.
             </p>
             <p className="text-white/60 max-w-xl text-sm">
-              I'm currently a software engineering co-op on RBC's Real-Time Payments Cloud Team, after an earlier
-              co-op with RBC Global Security.
+              Right now I work on real-time payments at Royal Bank of Canada (RBC). During my first co-op
+              there, I built tools that helped the security team spot problems across hundreds of apps.
             </p>
 
             <div className="flex flex-wrap gap-3">
