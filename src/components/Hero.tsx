@@ -25,7 +25,7 @@ export default function Hero() {
             </motion.h1>
 
             <p className="text-white/80 max-w-xl">
-              I’m on my second software engineering co-op at Royal Bank of Canada (RBC). I worked on security tools during my first term. This time I’m on the real-time payments team.
+              After my first co-op on the security team at Royal Bank of Canada (RBC), I accepted a return offer to work on real-time payments.
             </p>
             <p className="text-white/60 max-w-xl text-sm">
               Outside of work, I like building backend projects and contributing to open source. I’ve submitted fixes to Google’s Guava and ClusterFuzz projects.

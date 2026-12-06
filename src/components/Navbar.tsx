@@ -109,7 +109,7 @@ export default function Navbar() {
               recruiterMode ? 'border-cyan-400 text-cyan-300' : 'border-red-400 text-red-300'
             }`}
             aria-pressed={recruiterMode}
-            title="Toggle Recruiter Mode"
+            aria-describedby="recruiter-mode-note"
           >
             {recruiterMode ? 'Recruiter Mode: ON' : 'Recruiter Mode: OFF'}
           </button>
@@ -124,6 +124,9 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
+      <p id="recruiter-mode-note" className="-mt-2 px-4 pb-2 text-right text-xs leading-snug text-white/70 md:px-8">
+        Recruiter mode shows two highlights per role, three featured projects, and a link to my résumé.
+      </p>
 
       {menuOpen && (
         <div className="lg:hidden px-4 pb-4 bg-black/90 backdrop-blur-md border-t border-white/10">
