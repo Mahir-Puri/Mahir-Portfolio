@@ -33,8 +33,7 @@ function AppShell() {
       <Navbar />
 
       <div className="relative z-10">
-        <Hero />
-        {recruiterMode && <RecruiterSnapshot />}
+        {recruiterMode ? <RecruiterSnapshot /> : <Hero />}
 
         <ExperienceSection />
         <OpenSourceSection />

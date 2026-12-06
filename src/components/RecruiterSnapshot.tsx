@@ -11,9 +11,10 @@ export default function RecruiterSnapshot() {
       <div className="rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-5 md:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-extrabold text-cyan-300">Recruiter Mode</h2>
+            <p className="text-xs font-bold tracking-widest text-cyan-300 uppercase">Recruiter view</p>
+            <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">Mahir Puri</h1>
             <p className="text-cyan-100/70 text-sm mt-0.5">
-              Condensed view: Professional Experience first, 3 most relevant projects, and a fast path to my resume.
+              Software engineering student · Real-time payments co-op at Royal Bank of Canada (RBC)
             </p>
           </div>
           <a
@@ -38,7 +39,12 @@ export default function RecruiterSnapshot() {
           </div>
         )}
 
-        <div className="mt-3 flex items-center gap-3 text-sm">
+        <nav aria-label="Recruiter highlights" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-cyan-200">
+          <a href="#experience" className="underline underline-offset-4">Co-op highlights</a>
+          <a href="#projects" className="underline underline-offset-4">Selected projects</a>
+        </nav>
+
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
           <a href={contactInfo.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-cyan-200/80 hover:text-cyan-200">
             <GitHubIcon /> GitHub
           </a>
