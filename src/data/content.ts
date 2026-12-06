@@ -56,6 +56,29 @@ export const featuredProjects: Project[] = [
     },
   },
   {
+    slug: 'slowsearch',
+    title: 'SlowSearch: Backup Requests for Slow Search Replicas',
+    oneLiner: 'I built a search service to see when it pays to ask a second server for the same result.',
+    status: 'Completed',
+    year: '2026',
+    category: 'Featured',
+    tech: ['C++17', 'Go'],
+    github: 'https://github.com/Mahir-Puri/SlowSearch',
+    recruiterPriority: true,
+    detail: {
+      architecture:
+        'Two C++ servers each hold the same search index in memory. A Go gateway asks the first server for results. If it is still waiting after 5 milliseconds, it asks the second server too and returns the first successful response.',
+      decision:
+        'Sending every search to both servers doubled the traffic. I tried several delays on a separate set of requests to find one that gave ordinary searches time to finish on their own.',
+      testing:
+        'On my laptop, I added a 100 ms delay to the first server on 5% of searches. I compared each policy over 25,000 measured searches at 400 requests per second, then repeated the experiment with both servers healthy and with both slow.',
+      outcome:
+        'With one slow server and a healthy backup, the 99th-percentile response time dropped from 105.5 ms to 6.9 ms. That cost about five extra requests to the servers for every hundred searches.',
+      learned:
+        'When both servers slowed down on the same searches, the backup did extra work without getting anyone an answer sooner. Even when the backup won, canceling the request in Go didn’t stop the work already running in C++.',
+    },
+  },
+  {
     slug: 'strands-multi-agent-security-auditing',
     title: 'Strands: Multi-Agent Security Auditing Pipeline',
     oneLiner:
@@ -65,7 +88,6 @@ export const featuredProjects: Project[] = [
     category: 'Featured',
     tech: ['Python', 'FastAPI', 'Anthropic API'],
     github: 'https://github.com/Mahir-Puri/strands',
-    recruiterPriority: true,
     detail: {
       problem:
         "Sometimes one finding only makes sense once you’ve seen another piece of the code. I wanted reviewers to be able to follow those clues.",
