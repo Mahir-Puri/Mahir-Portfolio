@@ -41,7 +41,7 @@ export default function Navbar() {
           transition={{ duration: reduceMotion ? 0 : undefined }}
           className="flex items-center gap-3 focus:outline-none"
         >
-          <div className="h-8 w-8 rounded bg-[var(--accent)]" />
+          <div className="hidden h-8 w-8 rounded bg-[var(--accent)] min-[400px]:block" />
           <span className="text-xl font-extrabold tracking-widest">MAHIRFLIX</span>
         </motion.a>
 
@@ -105,13 +105,19 @@ export default function Navbar() {
 
           <button
             onClick={toggleRecruiterMode}
-            className={`neu-surface px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-              recruiterMode ? 'border-cyan-400 text-cyan-300' : 'border-red-400 text-red-300'
-            }`}
-            aria-pressed={recruiterMode}
+            className="flex shrink-0 items-center gap-2 rounded-lg border border-white/15 bg-black/40 px-2 py-1.5 text-left hover:border-white/40"
+            role="switch"
+            aria-checked={recruiterMode}
+            aria-labelledby="recruiter-mode-label"
             aria-describedby="recruiter-mode-note"
           >
-            {recruiterMode ? 'Recruiter Mode: ON' : 'Recruiter Mode: OFF'}
+            <span className="leading-tight">
+              <span id="recruiter-mode-label" className="block text-xs font-semibold">Recruiter view</span>
+              <span id="recruiter-mode-note" className="block text-[11px] text-white/65">Résumé &amp; highlights</span>
+            </span>
+            <span aria-hidden="true" className={`flex h-3.5 w-6 items-center rounded-full px-0.5 ${recruiterMode ? 'justify-end bg-cyan-600' : 'justify-start bg-white/25'}`}>
+              <span className="h-2.5 w-2.5 rounded-full bg-white" />
+            </span>
           </button>
 
           <button
@@ -124,9 +130,6 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
-      <p id="recruiter-mode-note" className="-mt-2 px-4 pb-2 text-right text-xs leading-snug text-white/70 md:px-8">
-        Recruiter mode shows two highlights per role, three featured projects, and a link to my résumé.
-      </p>
 
       {menuOpen && (
         <div className="lg:hidden px-4 pb-4 bg-black/90 backdrop-blur-md border-t border-white/10">
