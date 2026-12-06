@@ -73,7 +73,8 @@ export default function ExperienceSection() {
     <section id="experience" className="px-4 md:px-8 mt-8">
       <div className="flex items-end justify-between pr-2 mb-3">
         <div>
-          <h2 className="text-xl md:text-2xl font-bold">My co-ops</h2>
+          <h2 className="text-xl md:text-2xl font-bold">Professional Experience</h2>
+          <p className="text-white/60 text-sm">My career so far</p>
         </div>
       </div>
 

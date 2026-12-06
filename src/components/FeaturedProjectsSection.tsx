@@ -12,7 +12,8 @@ export default function FeaturedProjectsSection() {
   return (
     <div id="projects">
       <Carousel<Project>
-        title="Projects"
+        title="Featured Systems"
+        subtitle={recruiterMode ? 'The three I would point you to first' : "The systems I'm most proud of"}
         items={items}
         getKey={(p) => p.slug}
         renderItem={(p) => <Card item={p} />}

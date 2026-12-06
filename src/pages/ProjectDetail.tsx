@@ -48,7 +48,7 @@ export default function ProjectDetail() {
   }, [navigate])
 
   useDocumentMeta(
-    project ? `${project.title} | Mahir Puri` : 'Project not found | Mahir Puri',
+    project ? `${project.title} | MAHIRFLIX` : 'Project not found | MAHIRFLIX',
     project ? project.oneLiner : 'This project could not be found.'
   )
 
@@ -103,7 +103,7 @@ export default function ProjectDetail() {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[var(--accent)] text-black font-semibold"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[var(--accent)] font-semibold"
               >
                 Live Demo <ExternalLinkIcon />
               </a>

@@ -11,9 +11,9 @@ export default function RecruiterSnapshot() {
       <div className="rounded-2xl border border-cyan-400/30 bg-cyan-400/5 p-5 md:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-extrabold text-cyan-300">Internship interests</h2>
+            <h2 className="text-lg font-extrabold text-cyan-300">Recruiter Mode</h2>
             <p className="text-cyan-100/70 text-sm mt-0.5">
-              I’d love to work on backend infrastructure, developer tools, or systems reliability.
+              Condensed view: Professional Experience first, 3 most relevant projects, and a fast path to my resume.
             </p>
           </div>
           <a

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --accent: #eab78b;
+  --accent: #e50914;
 }
 
 html, body, #root {
@@ -12,39 +12,9 @@ html, body, #root {
 
 body {
   font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  background-color: #211f1d;
-}
-
-.personal-name, .intro h1, main h2 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-}
-
-.personal-name { font-size: 1.4rem; }
-
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: clamp(2rem, 7vw, 6rem);
-  align-items: center;
-  margin: 0 2rem;
-  padding: clamp(3rem, 6vw, 6rem) 0;
-  border-bottom: 1px solid #534a42;
-}
-
-.intro-copy { max-width: 39rem; }
-.intro h1 { font-size: clamp(3.6rem, 7vw, 6rem); letter-spacing: -.06em; line-height: 1.05; color: #fff2e5; }
-.intro-copy p { margin-top: 1.25rem; color: #e0d7ce; line-height: 1.65; font-size: 1.05rem; }
-.intro-links { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 1.8rem 0 1rem; }
-.intro-links a { color: var(--accent); text-decoration: underline; text-underline-offset: .35em; }
-.intro-photo { padding: .55rem; background: #efe5d8; transform: rotate(2deg); }
-.intro-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; }
-main h2 { font-size: 2rem; line-height: 1.2; }
-section[id] { scroll-margin-top: 5rem; }
-
-@media (max-width: 700px) {
-  .intro { grid-template-columns: 1fr; margin: 0 1rem; gap: 2rem; padding: 2.5rem 0; }
-  .intro-photo { width: min(76%, 20rem); justify-self: center; }
+  background-color: #0b0b0f;
+  background-image: url('/noise.png'), theme('backgroundImage.cinema-gradient');
+  background-blend-mode: overlay;
 }
 
 /* Horizontal scroll snap for carousels */
@@ -57,12 +27,15 @@ section[id] { scroll-margin-top: 5rem; }
 
 /* Shiny hover effect */
 .shine:hover {
-  border-color: var(--accent);
+  box-shadow: 0 0 30px rgba(229,9,20,0.45);
+  filter: saturate(1.1);
+  transform: translateY(-2px) scale(1.01);
 }
 
 .neu-surface {
-  background-color: #292623;
-  border: 1px solid #464039;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0));
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(8px);
 }
 
 /* Visible focus states for keyboard navigation */

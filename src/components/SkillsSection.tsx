@@ -5,6 +5,7 @@ export default function SkillsSection() {
     <section id="skills" className="px-4 md:px-8 mt-14">
       <div className="rounded-2xl border border-white/10 neu-surface p-6 md:p-10">
         <h2 className="text-2xl font-extrabold mb-1">Technical Skills</h2>
+        <p className="text-white/60 text-sm mb-6">Grouped by where I've actually used them</p>
 
         <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6">
           {skillGroups.map((group) => (

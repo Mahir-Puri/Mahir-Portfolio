@@ -47,7 +47,7 @@ export default function Card({ item }: { item: Project }) {
           <span className="text-white/40">{item.year}</span>
         </div>
 
-        <p className="text-xs text-white/70 leading-relaxed">{item.oneLiner}</p>
+        <p className="text-xs text-white/70 line-clamp-2">{item.oneLiner}</p>
 
         <p className="text-[11px] text-white/40 leading-relaxed">{item.tech.slice(0, 5).join(' · ')}</p>
 

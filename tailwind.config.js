@@ -6,7 +6,7 @@ export default {
     extend: {
       colors: {
         netflix: {
-          bg: "#211f1d",
+          bg: "#0b0b0f",
           card: "#141414",
           accent: "#e50914",
           glow: "#e50914",
