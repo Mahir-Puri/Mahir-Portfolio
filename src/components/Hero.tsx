@@ -12,7 +12,7 @@ export default function Hero() {
         <div className="relative z-10 grid md:grid-cols-2 gap-6 md:gap-10 p-6 md:p-10 items-center">
           <div className="space-y-4 md:space-y-6">
             <span className="inline-block text-xs font-bold tracking-[0.2em] text-[var(--accent)]">
-              SOFTWARE ENGINEERING STUDENT
+              SOFTWARE ENGINEERING · UNIVERSITY OF VICTORIA
             </span>
 
             <motion.h1
@@ -25,12 +25,10 @@ export default function Hero() {
             </motion.h1>
 
             <p className="text-white/80 max-w-xl">
-              I study software engineering at the University of Victoria. What happens if a bank sends the same payment twice?
-              I built a small payment network to try it out.
+              I’m on my second software engineering co-op at Royal Bank of Canada (RBC). I worked on security tools during my first term. This time I’m on the real-time payments team.
             </p>
             <p className="text-white/60 max-w-xl text-sm">
-              Right now I work on real-time payments at Royal Bank of Canada (RBC). During my first co-op
-              there, I built tools that helped the security team spot problems across hundreds of apps.
+              Outside of work, I like building backend projects and contributing to open source. I’ve submitted fixes to Google’s Guava and ClusterFuzz projects.
             </p>
 
             <div className="flex flex-wrap gap-3">
