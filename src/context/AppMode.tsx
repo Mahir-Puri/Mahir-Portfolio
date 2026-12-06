@@ -21,7 +21,7 @@ export function AppModeProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--accent', recruiterMode ? '#22d3ee' : '#e50914')
+    document.documentElement.style.setProperty('--accent', recruiterMode ? '#22d3ee' : '#eab78b')
   }, [recruiterMode])
 
   const value: AppModeValue = {

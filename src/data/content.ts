@@ -33,7 +33,7 @@ export const featuredProjects: Project[] = [
     slug: 'bidforge-ad-bidding-simulator',
     title: 'BidForge: Real-Time Ad Bidding Simulator',
     oneLiner:
-      'A C++ bidding server and a Go auction simulator for testing ad selection under budget limits, without letting a campaign overspend.',
+      'I built an ad auction to see if two bids arriving at the same time could spend the last dollar of the same budget.',
     status: 'Completed',
     year: '2026',
     category: 'Featured',
@@ -59,7 +59,7 @@ export const featuredProjects: Project[] = [
     slug: 'strands-multi-agent-security-auditing',
     title: 'Strands: Multi-Agent Security Auditing Pipeline',
     oneLiner:
-      'A security auditing pipeline where three specialist agents look for vulnerabilities and a supervisor rewrites the plan as findings come in.',
+      'I gave three agents different code review jobs and tested which of the 11 bugs I planted they could find.',
     status: 'Completed',
     year: '2026',
     category: 'Featured',
@@ -84,7 +84,7 @@ export const featuredProjects: Project[] = [
     slug: 'rtpn-payments-network',
     title: 'RTPN: Real-Time Payments Network Simulator',
     oneLiner:
-      'A simulated real-time payments network with a double-entry ledger, a Kafka message rail, and a read-only AI agent for querying settlement state.',
+      'I built a small payment network and sent it duplicate transactions to see whether the accounts would still balance.',
     status: 'Completed',
     year: '2026',
     category: 'Featured',
@@ -112,7 +112,7 @@ export const featuredProjects: Project[] = [
     slug: 'adversary-llm-security-harness',
     title: 'Adversary: LLM Security Testing Harness',
     oneLiner:
-      '19 automated security probes across six attack categories, scored by an injection-hardened LLM judge with severity-gated CI.',
+      'I wrote 19 checks for apps that use language models, then compared the automated scores with human labels.',
     status: 'Completed',
     year: '2026',
     category: 'Featured',
@@ -239,7 +239,7 @@ export const experiences: Experience[] = [
   {
     slug: 'rbc-real-time-payments-cloud',
     title: 'Software Engineering Co-op',
-    org: 'Royal Bank of Canada',
+    org: 'Royal Bank of Canada (RBC)',
     orgSub: 'Real-Time Payments Cloud Team, Commercial Core Banking & Payments Technology',
     dates: 'September 2026 – Present',
     location: 'Toronto, ON',
@@ -247,7 +247,7 @@ export const experiences: Experience[] = [
     tech: ['Java', 'Spring Boot', 'ISO 20022', 'React', 'TypeScript', 'AWS S3', 'Docker', 'OpenShift'],
     summaryPoints: [
       'Built Java and Spring Boot payment APIs with ISO 20022 validation, transaction status mapping, and failure handling, cutting failing payment test scenarios by 80% across 25+ scenarios.',
-      'Built a React and TypeScript dashboard with AWS S3-backed monitoring for transaction activity, failures, and performance. Reporting went from 5 hours to 1, and failed-payment investigations from 30 minutes to 9.',
+      'When a payment failed, it used to take 30 minutes to investigate. I built a React and TypeScript dashboard that brought that down to 9 minutes. The team could also finish reporting in an hour instead of five.',
       'Containerized services with Docker and automated build, test, and deploy across 4 OpenShift environments, taking releases from 50 minutes to 20.',
     ],
     extraPoints: [],
@@ -255,14 +255,14 @@ export const experiences: Experience[] = [
   {
     slug: 'rbc-global-security-cyber-tech',
     title: 'Software Engineer Co-op',
-    org: 'Royal Bank of Canada',
+    org: 'Royal Bank of Canada (RBC)',
     orgSub: 'Global Security, Cyber Technology',
     dates: 'January 2026 – April 2026',
     location: 'Toronto, ON',
     status: 'Completed',
     tech: ['Python', 'PySpark', 'Databricks', 'Delta Lake', 'LangGraph', 'FastAPI', 'GraphQL', 'Terraform'],
     summaryPoints: [
-      'Merged data from 4 security tools across 500+ applications into one trusted dataset with PySpark and Delta Lake on Azure Databricks, contributing to $1.5M CAD in reduced pentesting vendor costs.',
+      'I used PySpark to bring data from four security tools into one place. That covered more than 500 applications and helped the team cut outside security testing costs by $1.5M CAD.',
       'Designed semantic schemas so a LangChain and LangGraph agent could look up security data quickly. Analysts on 10+ teams now prepare risk summaries in under 5 minutes instead of 5 to 7 hours.',
       'Replaced manual reporting with Python workflows and validation checks, removing 96+ hours of work a month and contributing to 69% faster vulnerability remediation.',
       "Won RBC's Global Security Student Innovation Challenge and presented Salus and its $1.5M CAD impact to the Chief Security Officer and senior security leadership.",
@@ -284,7 +284,7 @@ export interface OpenSourceContribution {
 }
 
 export const openSourceIntro =
-  'Fixes I found and submitted upstream. Both Guava fixes took local stress tests that failed 497 of 500 and 100 of 100 runs down to zero failures.'
+  'Here are the patches I submitted to Guava and ClusterFuzz. My local stress test for the stale cache refresh failed 497 times in 500 runs before the fix and passed all 500 afterward.'
 
 export const openSource: OpenSourceContribution[] = [
   {
@@ -359,10 +359,10 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   { title: 'Languages', items: ['Python', 'Java', 'C++', 'Go', 'TypeScript', 'SQL'] },
-  { title: 'Backend & Frontend', items: ['Spring Boot', 'FastAPI', 'GraphQL', 'React', 'PostgreSQL'] },
+  { title: 'Backend & Frontend', items: ['Spring Boot', 'FastAPI', 'GraphQL', 'React', 'Node.js', 'PostgreSQL', 'MongoDB'] },
   {
     title: 'Infrastructure & Testing',
-    items: ['Docker', 'OpenShift', 'Terraform', 'GitHub Actions', 'AWS S3', 'Pytest', 'JUnit', 'Testcontainers'],
+    items: ['Docker', 'Kubernetes', 'OpenShift', 'Terraform', 'GitHub Actions', 'AWS S3', 'Pytest', 'JUnit', 'Testcontainers'],
   },
   {
     title: 'Data & AI',
@@ -373,12 +373,12 @@ export const skillGroups: SkillGroup[] = [
 export const aboutParagraphs = [
   "I grew up in India and moved to Canada to study at UVic. Leaving home meant figuring a lot of things out on my own, from the small stuff to the big decisions, and it made me much more comfortable walking into rooms where I don't know anyone yet.",
   "Back home I spent five years teaching kids through PRAYAS. It stuck with me more than almost anything else I've done, and it's a big part of why I care about explaining things clearly. Here in Victoria I help out with Sewa UVic, which has been a good way to find a bit of home away from it.",
-  "When I'm not at a keyboard, I'm usually playing drums or guitar, out on a cricket pitch or a squash court, writing a poem, or slowly working on my French. I'm still the same curious kid who wanted to know how things work. These days I just get to build some of them.",
+  "When I'm not at a keyboard, I'm usually playing drums or guitar, out on a cricket pitch or a squash court, writing a poem, or slowly working on my French.",
 ]
 
 export const contactInfo = {
   email: 'mahirpuri.17@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mahir-puri/',
   github: 'https://github.com/Mahir-Puri',
-  message: "If my work looks relevant to your team, I'd love to talk.",
+  message: "Have a question about a project or an internship opening? I’d love to hear from you.",
 }

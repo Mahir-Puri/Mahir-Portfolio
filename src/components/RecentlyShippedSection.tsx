@@ -7,8 +7,7 @@ export default function RecentlyShippedSection() {
 
   return (
     <Carousel<RecentRepo>
-      title="Recently Shipped"
-      subtitle="Live from GitHub, refreshed on every deploy"
+      title="Recent work on GitHub"
       items={recentRepos}
       getKey={(r) => r.name}
       renderItem={(r) => <RepoCard repo={r} />}

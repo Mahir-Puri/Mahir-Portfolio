@@ -32,8 +32,8 @@ export default function Navbar() {
   }, [menuOpen])
 
   return (
-    <header className="print:hidden sticky top-0 z-50 bg-gradient-to-b from-black/80 to-transparent backdrop-blur-md">
-      <nav className="flex items-center justify-between px-4 md:px-8 py-4">
+    <header className="print:hidden sticky top-0 z-50 border-b border-white/10 bg-netflix-bg">
+      <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 md:px-8 py-4">
         <motion.a
           href="#"
           initial={{ opacity: 0, y: -10 }}
@@ -41,8 +41,7 @@ export default function Navbar() {
           transition={{ duration: reduceMotion ? 0 : undefined }}
           className="flex items-center gap-3 focus:outline-none"
         >
-          <div className="h-8 w-8 rounded bg-[var(--accent)]" />
-          <span className="text-xl font-extrabold tracking-widest">MAHIRFLIX</span>
+          <span className="personal-name whitespace-nowrap">Mahir Puri</span>
         </motion.a>
 
         <ul className="hidden lg:flex items-center gap-6 text-sm">
@@ -66,7 +65,7 @@ export default function Navbar() {
             <kbd className="text-[10px] text-white/30 border border-white/15 rounded px-1">⌘K</kbd>
           </button>
 
-          <div className="hidden md:flex items-center gap-1.5">
+          <div className="hidden xl:flex items-center gap-1.5">
             <a
               href={contactInfo.github}
               target="_blank"
@@ -106,12 +105,12 @@ export default function Navbar() {
           <button
             onClick={toggleRecruiterMode}
             className={`neu-surface px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-              recruiterMode ? 'border-cyan-400 text-cyan-300' : 'border-red-400 text-red-300'
+              recruiterMode ? 'border-cyan-400 text-cyan-300' : 'border-white/20 text-white/75'
             }`}
             aria-pressed={recruiterMode}
             title="Toggle Recruiter Mode"
           >
-            {recruiterMode ? 'Recruiter Mode: ON' : 'Recruiter Mode: OFF'}
+            {recruiterMode ? 'Full portfolio' : 'Recruiter view'}
           </button>
 
           <button

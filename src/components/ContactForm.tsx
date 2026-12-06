@@ -41,7 +41,7 @@ export default function ContactForm() {
       <input required name="name" placeholder="Your Name" className="w-full bg-black/40 border border-white/10 rounded px-3 py-2" />
       <input required name="email" type="email" placeholder="Email" className="w-full bg-black/40 border border-white/10 rounded px-3 py-2" />
       <textarea required name="message" placeholder="Message" className="w-full bg-black/40 border border-white/10 rounded px-3 py-2 h-24" />
-      <button disabled={state.loading} className="px-4 py-2 rounded bg-[var(--accent)] text-white font-semibold border border-white/10 hover:shadow-glow disabled:opacity-70">
+      <button disabled={state.loading} className="px-4 py-2 rounded bg-[var(--accent)] text-black font-semibold border border-white/10 hover:shadow-glow disabled:opacity-70">
         {state.loading ? "Sending..." : "Send"}
       </button>
       {state.error && <div className="text-sm text-red-300">{state.error}</div>}

@@ -13,7 +13,6 @@ export default function ContactSection() {
           <a href={`mailto:${contactInfo.email}`} className="underline hover:text-[var(--accent)]">
             {contactInfo.email}
           </a>
-          . Or send a quick note here, I'll reply as soon as I can.
         </p>
 
         <div className="grid md:grid-cols-2 gap-6">

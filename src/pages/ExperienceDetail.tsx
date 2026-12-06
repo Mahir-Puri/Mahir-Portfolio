@@ -17,7 +17,7 @@ export default function ExperienceDetail() {
   }, [navigate])
 
   useDocumentMeta(
-    exp ? `${exp.title} | MAHIRFLIX` : 'Experience not found | MAHIRFLIX',
+    exp ? `${exp.title} | Mahir Puri` : 'Experience not found | Mahir Puri',
     exp ? `${exp.org}, ${exp.orgSub}. ${exp.summaryPoints[0]}` : 'This role could not be found.'
   )
 

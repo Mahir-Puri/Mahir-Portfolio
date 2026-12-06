@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 
-const DEFAULT_TITLE = 'MAHIRFLIX | Mahir Puri, Software Engineer'
+const DEFAULT_TITLE = 'Mahir Puri | Software Engineering Student'
 const DEFAULT_DESCRIPTION =
-  "Mahir Puri is a Software Engineering student at the University of Victoria (4.0 GPA), currently a co-op on RBC's Real-Time Payments Cloud Team."
+  "I study software engineering at the University of Victoria and work on real-time payments at Royal Bank of Canada (RBC)."
 
 function setMeta(attr: 'property' | 'name', key: string, content: string) {
   let el = document.querySelector(`meta[${attr}="${key}"]`)

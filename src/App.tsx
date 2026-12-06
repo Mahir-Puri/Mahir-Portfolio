@@ -29,15 +29,14 @@ function AppShell() {
 
   return (
     <main className="min-h-screen bg-netflix-bg text-white relative overflow-x-hidden">
-      <div className="print:hidden pointer-events-none fixed inset-0 bg-cinema-gradient opacity-80" />
       <Navbar />
 
-      <div className="relative z-10">
+      <div className="relative z-10 max-w-6xl mx-auto">
         <Hero />
         {recruiterMode && <RecruiterSnapshot />}
 
-        <ExperienceSection />
         <OpenSourceSection />
+        <ExperienceSection />
 
         <section className="px-4 md:px-8 mt-10 space-y-10">
           <FeaturedProjectsSection />
