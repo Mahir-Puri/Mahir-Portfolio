@@ -44,15 +44,16 @@ export const featuredProjects: Project[] = [
       problem:
         "Imagine two bids come in at once. Each one fits the remaining budget on its own. Together they cost too much.",
       architecture:
-        "I wrote the bidding server in C++ and a simulator in Go that sends it 1,000 auctions per run.",
+        "I wrote the bidding server in C++ and used a Go exchange simulator to drive a workload of 1,000 auctions.",
       decision:
-        'Campaign matching started as a full scan over every campaign. I replaced it with a category index, so a request only looks at campaigns in its own category.',
+        'A category index narrows the candidate list before the bidder checks the banner size and bid floor. The bidder ranks eligible campaigns by bid and breaks ties by campaign ID.',
       reliability:
-        "The server has to check and charge the budget in one step. Otherwise, both bids can see that last dollar as available.",
+        "Matching runs outside the lock. Inside it, the bidder checks the request history and available budget before reserving funds. A win commits the reservation, and a loss releases it. Retries reuse the recorded decision. One lock keeps that accounting consistent but serializes reservations.",
       testing:
-        'I ran 64 concurrent requests against the server and checked every campaign against its budget afterward, and benchmarked matching with 1,000 campaigns across 100 categories.',
+        'In both matching modes, I sent 64 bid requests through 16 concurrent workers in a budget-pressure test. I benchmarked matching separately after checking that the scan and the index returned the same ordered candidates.',
       outcome:
-        "Every campaign stayed within budget in my tests. In my local benchmark, matching took 97% less time with the category index.",
+        "The budget-pressure test reported no accounting violations. The index took 97% less matching time in the 100-category case. The gap was smaller with a single category because the index still gathered nearly the entire campaign list.",
+      learned: 'Checking that the budget held under concurrent requests and timing the category index answered different questions. I needed both checks to understand what had improved.',
     },
   },
   {
