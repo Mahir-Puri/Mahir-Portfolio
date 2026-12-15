@@ -1,65 +1,33 @@
-import { useEffect } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
-import { experiences, EXPERIENCE_STATUS_STYLE } from '../data/content'
-import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { useParams } from 'react-router-dom'
+import { experiences } from '../data/content'
+import { experienceDetails } from '../data/experienceDetails'
+import { WorkArticle, WorkLink, WorkNotFound } from '../components/ProfessionalPage'
 
+// Render each existing RBC route from the verified role and editorial details.
 export default function ExperienceDetail() {
   const { slug } = useParams()
-  const navigate = useNavigate()
-  const exp = experiences.find((e) => e.slug === slug)
+  const role = experiences.find((experience) => experience.slug === slug)
+  const detail = experienceDetails[slug as keyof typeof experienceDetails]
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') navigate('/')
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [navigate])
-
-  useDocumentMeta(
-    exp ? `${exp.title} | MAHIRFLIX` : 'Experience not found | MAHIRFLIX',
-    exp ? `${exp.org}, ${exp.orgSub}. ${exp.summaryPoints[0]}` : 'This role could not be found.'
-  )
-
-  if (!exp) {
-    return (
-      <div className="px-4 md:px-8 py-16">
-        <p>Experience not found.</p>
-        <Link to="/" className="underline text-[var(--accent)]">Back to home</Link>
-      </div>
-    )
-  }
+  if (!role || !detail) return <WorkNotFound title="Experience not found" to="/experience" label="All experience" />
 
   return (
-    <div className="px-4 md:px-8 py-10 max-w-3xl mx-auto">
-      <Link to="/" className="text-white/70 hover:text-white">← Back</Link>
-
-      <div className="mt-4" style={{ viewTransitionName: `experience-card-${exp.slug}` }}>
-        <span
-          className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full border mb-3 ${EXPERIENCE_STATUS_STYLE[exp.status]}`}
-        >
-          {exp.status}
-        </span>
-        <h1 className="text-3xl font-extrabold">{exp.title}</h1>
-        <p className="text-white/80 mt-1">{exp.org}</p>
-        <p className="text-white/50 text-sm">{exp.orgSub}</p>
-        <p className="text-sm text-white/50 mt-1">{exp.dates} • {exp.location}</p>
-
-        <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3 text-xs text-white/40">
-          {exp.tech.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-8 rounded-2xl border border-white/10 neu-surface p-6">
-        <h2 className="text-xl font-bold mb-3">What the role involves</h2>
-        <ul className="space-y-2 text-white/80 list-disc pl-5">
-          {[...exp.summaryPoints, ...exp.extraPoints].map((p, i) => (
-            <li key={i}>{p}</li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <WorkArticle
+      kicker={<WorkLink to="/experience">All experience</WorkLink>}
+      title={detail.title}
+      intro={detail.intro}
+      rail={<><p className="fact-label">{role.org}</p><p>{role.title}</p><p>{role.dates} · {role.location}</p><p className="work-meta">Completed</p></>}
+      next={<WorkLink to={`/experience/${detail.related.slug}`}>{detail.related.label}</WorkLink>}
+    >
+      <section className="result-panel" aria-labelledby="outcomes-heading">
+        <h2 id="outcomes-heading">What improved</h2>
+        <dl className="work-metrics">{detail.metrics.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+      </section>
+      {detail.sections.map(([title, body]) => <section key={title}><h2>{title}</h2><p>{body}</p></section>)}
+      <section><h2>Technologies</h2><p>{role.tech.join(' · ')}</p></section>
+      {role.slug === 'rbc-global-security-cyber-tech' && (
+        <section><h2>Recognition</h2><p>I won the 2026 RBC Global Security Student Innovation Challenge and presented my work to the Chief Security Officer and senior security leaders.</p><WorkLink to="/experience#recognition">Recognition and education</WorkLink></section>
+      )}
+    </WorkArticle>
   )
 }
