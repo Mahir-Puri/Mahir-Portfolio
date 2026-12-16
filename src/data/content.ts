@@ -99,7 +99,7 @@ export const featuredProjects: Project[] = [
       decision:
         'Each agent only gets the tools its job needs. A misbehaving agent can do less damage, and its output is easier to reason about.',
       testing:
-        'I scored it with precision, recall, and F1 against 11 vulnerabilities planted across 3 repositories. Model calls are recorded and replayed, so the 50 automated tests give the same result every run.',
+        'I used precision, recall, and F1 to score the reviewers against 11 vulnerabilities planted across three repositories. The 50 automated tests replay recorded model responses so I can compare runs.',
       learned:
         "Recording the model responses let me run the same test twice. That made it much easier to tell whether a change actually helped.",
     },
@@ -193,7 +193,7 @@ export const additionalProjectRows: ProjectRow[] = [
           reliability:
             "I calculate prices in whole cents. The importer checks every page before replacing a catalog, so a failed import leaves the old one available.",
           testing:
-            "I wrote 27 tests with 367 checks for things like rounding, minimum spends and interrupted searches. I tested the Shopify importer with saved examples. A live store import is still unverified.",
+            "I wrote 27 tests with 367 checks for rounding, minimum spend, and interrupted searches. I tested the Shopify importer with saved examples. I’ve yet to verify an import from a live store.",
           outcome:
             "In the demo, an $80 hoodie and a $24 beanie ring up at either $84 or $64. Once both rules check the minimum spend at the same point, all 420 carts in the local simulation agree.",
         },
@@ -207,7 +207,7 @@ export const additionalProjectRows: ProjectRow[] = [
         slug: 'marmotsat-ground-station-backend',
         title: 'MARMOTSat Ground Station Backend',
         oneLiner:
-          "I pieced satellite photos back together from scrambled radio packets.",
+          "I pieced satellite photos back together from radio packets that arrived out of order.",
         status: 'Completed',
         year: 'Jan 2025 – Sept 2025',
         category: 'Earlier Work',
@@ -238,6 +238,13 @@ export const additionalProjectRows: ProjectRow[] = [
 export const allProjects: Project[] = [
   ...featuredProjects,
   ...additionalProjectRows.flatMap((row) => row.items),
+]
+
+const leadProjectSlugs = ['bidforge-ad-bidding-simulator', 'slowsearch', 'rtpn-payments-network', 'cartproof']
+
+export const orderedProjects = [
+  ...leadProjectSlugs.flatMap((slug) => allProjects.filter((project) => project.slug === slug)),
+  ...allProjects.filter((project) => !leadProjectSlugs.includes(project.slug)),
 ]
 
 export interface Experience {
