@@ -67,14 +67,15 @@ export const featuredProjects: Project[] = [
     github: 'https://github.com/Mahir-Puri/SlowSearch',
     recruiterPriority: true,
     detail: {
+      problem: 'Sending every request to two replicas can reduce the wait for a slow one, but it also makes each replica do more work. I wanted to see when a backup was worth sending.',
       architecture:
-        'Two C++ servers each hold the same search index in memory. A Go gateway asks the first server for results. If it is still waiting after 5 milliseconds, it asks the second server too and returns the first successful response.',
+        'Two C++ servers each hold the same search index in memory. A Go gateway asks the first server for results. If the first request fails or is still pending after 5 milliseconds, it asks the second server too. The first successful response wins.',
       decision:
-        'Sending every search to both servers doubled the traffic. I tried several delays on a separate set of requests to find one that gave ordinary searches time to finish on their own.',
+        'Sending every search to both servers doubled the traffic. In a separate tuning trace, I tried several delays and chose the lowest median p99 that stayed within a 10% extra-request budget.',
       testing:
-        'On my laptop, I added a 100 ms delay to the first server on 5% of searches. I compared each policy over 25,000 measured searches at 400 requests per second, then repeated the experiment with both servers healthy and with both slow.',
+        'On my laptop, the slow replica added 100 ms to 5% of request IDs. For each policy and workload, I measured 25,000 searches across five trials at an offered load of 400 requests per second, using a corpus of 10,000 generated documents.',
       outcome:
-        'With one slow server and a healthy backup, the 99th-percentile response time dropped from 105.5 ms to 6.9 ms. That cost about five extra requests to the servers for every hundred searches.',
+        'With a slow primary and a healthy backup, the 5 ms delay took p99 from about 105 ms to 6.9 ms and cost five extra upstream requests per hundred searches. An immediate backup reached 3.0 ms, at twice the upstream traffic.',
       learned:
         'When both servers slowed down on the same searches, the backup did extra work without getting anyone an answer sooner. Even when the backup won, canceling the request in Go didn’t stop the work already running in C++.',
     },
