@@ -323,21 +323,21 @@ export const openSource: OpenSourceContribution[] = [
     number: 8753,
     title: 'Why did an empty cache have the wrong count?',
     url: 'https://github.com/google/guava/pull/8753',
-    summary: 'A refresh could finish after the cache was cleared and throw off its count. My local test failed 497 times in 500 runs before the fix and passed all 500 afterward.',
+    summary: 'A refresh could finish after a cache clear and leave the wrong entry count. My fix keeps the count consistent in that case. The local test failed 497 of 500 runs before the fix and passed all 500 afterward.',
   },
   {
     project: 'Google Guava',
     number: 8756,
     title: "What left a cache entry stuck loading?",
     url: 'https://github.com/google/guava/pull/8756',
-    summary: 'If saving a value failed, the next reader could wait forever. The bug showed up in all 100 local test runs. After the fix, all 100 passed.',
+    summary: 'If saving a value failed, the next reader could wait forever. My fix releases the pending reader when the store operation fails. All 100 local test runs failed before the fix. All 100 passed afterward.',
   },
   {
     project: 'ClusterFuzz',
     number: 5544,
     title: 'Who can change a collection of test files?',
     url: 'https://github.com/google/clusterfuzz/pull/5544',
-    summary: 'Creating or deleting a collection could overwrite its storage permissions. I submitted a fix and added six tests, including three that catch the old behavior.',
+    summary: 'Creating or deleting a collection could overwrite its storage permissions. I submitted a fix that preserves those permissions and added six tests, including three that catch the old behavior.',
   },
 ]
 
