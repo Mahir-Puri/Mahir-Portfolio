@@ -1,0 +1,124 @@
+.journal-spreads {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.album-spread {
+  display: grid;
+  align-items: start;
+  gap: clamp(14px, 5vw, 64px);
+}
+
+.album-spread + .album-spread {
+  margin-top: clamp(30px, 6vw, 86px);
+}
+
+.album-photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.editorial-site .album-photo:focus-visible,
+.editorial-site .viewer-control:focus-visible {
+  outline-offset: 4px;
+}
+
+.album-opening figure:nth-child(2) { width: 68%; justify-self: end; }
+.album-dark figure:first-child { width: 62%; }
+.album-dark figure:nth-child(2) { width: 52%; justify-self: end; }
+.album-everyday figure:first-child { width: 65%; }
+.album-everyday figure:nth-child(2) { width: 70%; justify-self: end; }
+.album-quiet figure { width: min(66%, 330px); justify-self: center; }
+
+.journal-viewer {
+  --viewer-top: max(12px, env(safe-area-inset-top, 0px));
+  --viewer-right: max(12px, env(safe-area-inset-right, 0px));
+  --viewer-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  --viewer-left: max(12px, env(safe-area-inset-left, 0px));
+  inset: var(--viewer-top) var(--viewer-right) var(--viewer-bottom) var(--viewer-left);
+  width: min(960px, calc(100% - var(--viewer-left) - var(--viewer-right)));
+  max-width: none;
+  max-height: calc(100% - var(--viewer-top) - var(--viewer-bottom));
+  padding: clamp(12px, 2.5vw, 24px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.journal-viewer::backdrop { background: rgb(36 37 33 / 68%); }
+html:has(.journal-viewer[open]) { overflow: hidden; }
+
+.viewer-header,
+.viewer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.viewer-header { margin-bottom: 10px; }
+.viewer-header p { font-size: var(--small); color: var(--muted); }
+.viewer-nav { margin-top: 10px; }
+.viewer-nav button:last-child { margin-inline-start: auto; }
+
+.viewer-control {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.viewer-control[aria-disabled='true'] { color: var(--muted); opacity: .66; cursor: default; }
+.viewer-photo {
+  display: grid;
+  grid-template-rows: min(61vh, 690px) minmax(2.75rem, auto);
+  grid-template-rows: min(61dvh, 690px) minmax(2.75rem, auto);
+}
+
+.editorial-site .viewer-photo img {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  object-fit: contain;
+}
+
+.story-page .viewer-photo figcaption {
+  max-width: none;
+  text-align: center;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .journal-viewer { padding: 12px; }
+  .viewer-photo { grid-template-rows: auto; }
+  .viewer-photo picture {
+    height: clamp(88px, calc(100vh - var(--viewer-top) - var(--viewer-bottom) - 168px), 290px);
+    height: clamp(88px, calc(100dvh - var(--viewer-top) - var(--viewer-bottom) - 168px), 290px);
+  }
+}
+
+@media (min-width: 375px) {
+  .album-dark { grid-template-columns: 1.2fr .8fr; align-items: end; }
+  .album-dark figure:first-child,
+  .album-dark figure:nth-child(2) { width: 100%; }
+  .album-dark figure:nth-child(2) { margin-bottom: 14%; }
+}
+
+@media (min-width: 700px) {
+  .album-opening { grid-template-columns: 1.22fr .78fr; }
+  .album-opening figure:nth-child(2) { width: 100%; margin-top: 24%; }
+  .album-dark { width: min(100%, 635px); margin-inline: auto; }
+  .album-everyday { grid-template-columns: .95fr 1.05fr; max-width: 780px; margin-inline: auto; }
+  .album-everyday figure:first-child,
+  .album-everyday figure:nth-child(2) { width: 100%; }
+  .album-everyday figure:nth-child(2) { margin-top: 16%; }
+}
