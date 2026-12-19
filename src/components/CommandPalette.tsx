@@ -13,13 +13,15 @@ type Item = {
 }
 
 const SECTION_ITEMS: Item[] = [
-  { id: 'sec-experience', label: 'Professional Experience', hint: 'Section', group: 'Sections', action: (nav) => nav('/#experience') },
-  { id: 'sec-open-source', label: 'Open Source', hint: 'Section', group: 'Sections', action: (nav) => nav('/#open-source') },
-  { id: 'sec-projects', label: 'Projects', hint: 'Section', group: 'Sections', action: (nav) => nav('/#projects') },
-  { id: 'sec-skills', label: 'Technical Skills', hint: 'Section', group: 'Sections', action: (nav) => nav('/#skills') },
-  { id: 'sec-education', label: 'Education & Recognition', hint: 'Section', group: 'Sections', action: (nav) => nav('/#education') },
-  { id: 'sec-community', label: 'Community & Leadership', hint: 'Section', group: 'Sections', action: (nav) => nav('/#community') },
-  { id: 'sec-about', label: 'About Me', hint: 'Section', group: 'Sections', action: (nav) => nav('/#about') },
+  { id: 'sec-experience', label: 'Professional experience', hint: 'Section', group: 'Sections', action: (nav) => nav('/experience') },
+  { id: 'sec-open-source', label: 'Open source', hint: 'Section', group: 'Sections', action: (nav) => nav('/projects#open-source') },
+  { id: 'sec-projects', label: 'Projects', hint: 'Section', group: 'Sections', action: (nav) => nav('/projects') },
+  { id: 'sec-skills', label: 'Technical skills', hint: 'Section', group: 'Sections', action: (nav) => nav('/#skills') },
+  { id: 'sec-education', label: 'Education and recognition', hint: 'Section', group: 'Sections', action: (nav) => nav('/experience#education') },
+  { id: 'sec-community', label: 'Community and leadership', hint: 'Section', group: 'Sections', action: (nav) => nav('/#community') },
+  { id: 'sec-about', label: 'About me', hint: 'Section', group: 'Sections', action: (nav) => nav('/about') },
+  { id: 'sec-life', label: 'My story', hint: 'Delhi, Victoria, Toronto', group: 'Sections', action: (nav) => nav('/life') },
+  { id: 'sec-journal', label: 'Little moments', hint: 'Photo journal', group: 'Sections', action: (nav) => nav('/life/little-moments') },
   { id: 'sec-contact', label: 'Contact', hint: 'Section', group: 'Sections', action: (nav) => nav('/#contact') },
 ]
 
@@ -47,19 +49,19 @@ function triggerDownload() {
 }
 
 const ACTION_ITEMS: Item[] = [
-  { id: 'act-resume', label: 'Download Resume', hint: 'PDF', group: 'Actions', action: () => triggerDownload(), icon: <DownloadIcon className="h-3.5 w-3.5" /> },
+  { id: 'act-resume', label: 'Download résumé', hint: 'PDF', group: 'Actions', action: () => triggerDownload(), icon: <DownloadIcon className="h-3.5 w-3.5" /> },
   { id: 'act-github', label: 'Open GitHub', hint: contactInfo.github.replace('https://', ''), group: 'Actions', action: () => window.open(contactInfo.github, '_blank', 'noopener,noreferrer'), icon: <GitHubIcon className="h-3.5 w-3.5" /> },
   { id: 'act-linkedin', label: 'Open LinkedIn', hint: 'linkedin.com/in/mahir-puri', group: 'Actions', action: () => window.open(contactInfo.linkedin, '_blank', 'noopener,noreferrer'), icon: <LinkedInIcon className="h-3.5 w-3.5" /> },
-  { id: 'act-email', label: 'Send Email', hint: contactInfo.email, group: 'Actions', action: () => window.location.assign(`mailto:${contactInfo.email}`), icon: <MailIcon className="h-3.5 w-3.5" /> },
+  { id: 'act-email', label: 'Send email', hint: contactInfo.email, group: 'Actions', action: () => window.location.assign(`mailto:${contactInfo.email}`), icon: <MailIcon className="h-3.5 w-3.5" /> },
 ]
 
 const ALL_ITEMS: Item[] = [...SECTION_ITEMS, ...EXPERIENCE_ITEMS, ...PROJECT_ITEMS, ...ACTION_ITEMS]
 
 export default function CommandPalette() {
-  const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(0)
-  const inputRef = useRef<HTMLInputElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const activeRow = useRef<HTMLButtonElement>(null)
   const navigate = useNavigate()
 
   const filtered = useMemo(() => {
@@ -81,54 +83,40 @@ export default function CommandPalette() {
     return groups
   }, [filtered])
 
-  const closePalette = () => {
-    setOpen(false)
+  const resetPalette = () => {
     setQuery('')
     setActiveIndex(0)
   }
 
   const activate = (item: Item) => {
+    dialogRef.current?.close()
     item.action(navigate)
-    closePalette()
   }
 
   useEffect(() => {
     const onGlobalKey = (e: KeyboardEvent) => {
       const isMeta = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'
       const target = e.target as HTMLElement | null
-      const inField = target && ['INPUT', 'TEXTAREA'].includes(target.tagName)
+      const inField = target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
       const isSlash = e.key === '/' && !inField && !e.metaKey && !e.ctrlKey
 
-      if (isMeta || isSlash) {
-        e.preventDefault()
-        setOpen((v) => !v)
-      }
+      const dialog = dialogRef.current
+      if (e.defaultPrevented || e.repeat || !dialog || (!isMeta && !isSlash)) return
+      if (!dialog.open && document.querySelector('dialog[open]')) return
+      e.preventDefault()
+      if (dialog.open) dialog.close()
+      else dialog.showModal()
     }
     window.addEventListener('keydown', onGlobalKey)
-
-    const onOpenEvent = () => setOpen(true)
-    window.addEventListener('open-command-palette', onOpenEvent)
-
-    return () => {
-      window.removeEventListener('keydown', onGlobalKey)
-      window.removeEventListener('open-command-palette', onOpenEvent)
-    }
+    return () => window.removeEventListener('keydown', onGlobalKey)
   }, [])
 
   useEffect(() => {
-    if (open) inputRef.current?.focus()
-  }, [open])
-
-  useEffect(() => {
-    setActiveIndex(0)
-  }, [query])
-
-  if (!open) return null
+    if (dialogRef.current?.open) activeRow.current?.scrollIntoView({ block: 'nearest' })
+  }, [activeIndex])
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      closePalette()
-    } else if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown' && filtered.length) {
       e.preventDefault()
       setActiveIndex((i) => Math.min(i + 1, filtered.length - 1))
     } else if (e.key === 'ArrowUp') {
@@ -144,63 +132,79 @@ export default function CommandPalette() {
   let flatIndex = -1
 
   return (
-    <div
-      className="print:hidden fixed inset-0 z-[100] flex items-start justify-center pt-24 px-4 bg-black/70 backdrop-blur-sm"
-      onClick={closePalette}
-      role="presentation"
-    >
-      <div
-        className="w-full max-w-lg rounded-xl border border-white/15 bg-[#0e0e12] shadow-soft overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Command palette"
+    <>
+      <button
+        type="button"
+        className="work-search-trigger"
+        aria-haspopup="dialog"
+        aria-controls="site-search"
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true })
+          dialogRef.current?.showModal()
+        }}
       >
-        <input
-          ref={inputRef}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={onKeyDown}
-          placeholder="Jump to a section, project, or action..."
-          className="w-full bg-transparent px-4 py-3.5 text-sm outline-none border-b border-white/10 placeholder:text-white/40"
-          aria-label="Search"
-        />
+        Search
+      </button>
+      <dialog
+        ref={dialogRef}
+        id="site-search"
+        className="work-search"
+        aria-label="Site search"
+        onClose={resetPalette}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close()
+        }}
+      >
+        <div className="work-search-panel">
+          <input
+            enterKeyHint="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setActiveIndex(0)
+            }}
+            onKeyDown={onKeyDown}
+            placeholder="Find a page or project"
+            aria-label="Search the portfolio"
+          />
+          <p className="sr-only" aria-live="polite">{filtered[activeIndex]?.label ?? 'No matches'}</p>
 
-        <div className="max-h-96 overflow-y-auto py-1.5">
-          {grouped.length === 0 && <div className="px-4 py-6 text-sm text-white/40 text-center">No matches</div>}
-          {grouped.map((group) => (
-            <div key={group.title} className="mb-1">
-              <div className="px-4 pt-2 pb-1 text-[10px] uppercase tracking-wider text-white/35">{group.title}</div>
-              {group.items.map((item) => {
-                flatIndex += 1
-                const isActive = flatIndex === activeIndex
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => activate(item)}
-                    onMouseEnter={() => setActiveIndex(flatIndex)}
-                    className={`w-full flex items-center justify-between gap-3 px-4 py-2 text-sm text-left ${
-                      isActive ? 'bg-[var(--accent)]/15 text-white' : 'text-white/80'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2 truncate">
-                      {item.icon}
-                      {item.label}
-                    </span>
-                    <span className="text-xs text-white/35 shrink-0">{item.hint}</span>
-                  </button>
-                )
-              })}
-            </div>
-          ))}
-        </div>
+          <div className="work-search-results">
+            {grouped.length === 0 && <div className="work-search-group">No matches</div>}
+            {grouped.map((group) => (
+              <div key={group.title}>
+                <div className="work-search-group">{group.title}</div>
+                {group.items.map((item) => {
+                  const index = ++flatIndex
+                  const isActive = index === activeIndex
+                  return (
+                    <button
+                      type="button"
+                      key={item.id}
+                      ref={isActive ? activeRow : undefined}
+                      onClick={() => activate(item)}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      className={isActive ? 'work-search-row active' : 'work-search-row'}
+                    >
+                      <span>
+                        {item.icon}
+                        {item.label}
+                      </span>
+                      <span className="work-search-hint">{item.hint}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
 
-        <div className="px-4 py-2 border-t border-white/10 flex items-center gap-3 text-[10px] text-white/35">
-          <span>↑↓ navigate</span>
-          <span>↵ select</span>
-          <span>esc close</span>
+          <div className="work-search-group work-search-help">
+            <span aria-hidden="true">↑↓ navigate</span>
+            <span aria-hidden="true">↵ select</span>
+            <button type="button" onClick={() => dialogRef.current?.close()}>Close search</button>
+          </div>
         </div>
-      </div>
-    </div>
+      </dialog>
+    </>
   )
 }
