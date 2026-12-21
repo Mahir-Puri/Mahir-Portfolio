@@ -22,8 +22,8 @@ export function WorkArticle({ kicker, title, intro, rail, children, next }: {
 }) {
   return (
     <main className="professional work-article" id="main" tabIndex={-1}>
-      <div className="wrap">
-        <article aria-labelledby="work-title">
+      <article aria-labelledby="work-title">
+        <div className="wrap">
           <header className="work-hero">
             <div className="work-title-block">
               <div className="work-kicker editorial-label">{kicker}</div>
@@ -31,10 +31,14 @@ export function WorkArticle({ kicker, title, intro, rail, children, next }: {
             </div>
             {rail && <aside className="work-facts" aria-label="At a glance">{rail}</aside>}
           </header>
-          {children && <div className="work-prose">{children}</div>}
-        </article>
-        <nav className="work-next" aria-label="Continue reading">{next}<WorkLink to="/">Homepage</WorkLink></nav>
-      </div>
+        </div>
+        <div className="sheet">
+          <div className="wrap">
+            {children && <div className="work-prose">{children}</div>}
+            <nav className="work-next" aria-label="Continue reading">{next}<WorkLink to="/">Homepage</WorkLink></nav>
+          </div>
+        </div>
+      </article>
     </main>
   )
 }

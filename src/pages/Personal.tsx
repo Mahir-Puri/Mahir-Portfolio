@@ -40,13 +40,14 @@ function StoryNav() {
 // Introduce Mahir with the casual portrait and a short route into the full story.
 export function About() {
   return (
-    <main className="story-page wrap" id="main" tabIndex={-1}>
-      <article className="story-split about-layout">
-        <header className="story-title">
+    <main className="story-page" id="main" tabIndex={-1}>
+      <article>
+        <header className="story-title wrap">
           <p className="eyebrow editorial-label">Life, so far.</p>
           <h1>About me.</h1>
           <p className="story-lead">My idea of a good weekend starts with no alarm. Give me something nice to eat, some music, and time for a walk. Sometimes I’ll work on a small project out of curiosity. Sometimes I’m happy doing absolutely nothing productive.</p>
         </header>
+        <div className="sheet"><div className="wrap story-split about-layout">
         <StoryFigure className="about-photo" name="uvic-hoodie" alt="Mahir in a UVic Engineering hoodie, with computer monitors in the background" caption="My everyday student side." sizes="(max-width: 699px) min(84vw, 330px), 390px" eager />
         <div className="story-copy">
           <p>I’m Mahir Puri, a software engineering student at the University of Victoria. I loved mathematics growing up because I wanted to understand why the answers worked. I still like figuring things out, and there’s plenty left for me to learn.</p>
@@ -57,6 +58,7 @@ export function About() {
             <WorkLink to="/projects">My projects</WorkLink>
           </nav>
         </div>
+        </div></div>
       </article>
     </main>
   )
@@ -65,12 +67,13 @@ export function About() {
 // Give the main interests their own lines, alongside one brief introduction to Joy.
 export function Life() {
   return (
-    <main className="story-page wrap" id="main" tabIndex={-1}>
-      <header className="story-title">
+    <main className="story-page" id="main" tabIndex={-1}>
+      <header className="story-title wrap">
         <p className="eyebrow editorial-label">Life, so far.</p>
         <h1>My story.</h1>
         <p className="story-lead">Delhi, Victoria, and Toronto are three very different places, but each holds a little piece of who I am today.</p>
       </header>
+      <div className="sheet"><div className="wrap">
       <div className="story-city-list">
         {cities.map(({ slug, name, subtitle, preview }) => (
           <section key={slug}>
@@ -104,6 +107,7 @@ export function Life() {
         <WorkLink to="/life/little-moments">Little moments</WorkLink>
         <WorkLink to="/experience">Professional experience</WorkLink>
       </nav>
+      </div></div>
     </main>
   )
 }
@@ -194,20 +198,22 @@ function ChapterArticle({ city }: { city: City }) {
   const Chapter = chapterContent[city.slug]
   const next = cities[cities.findIndex(({ slug }) => slug === city.slug) + 1]
   return (
-    <main className="story-page wrap" id="main" tabIndex={-1}>
+    <main className="story-page" id="main" tabIndex={-1}>
       <article>
-        <header className="story-title">
+        <header className="story-title wrap">
           <p className="eyebrow editorial-label">Life, so far.</p>
           <h1>{city.name}.</h1>
           <p className="story-lead">{city.subtitle}</p>
         </header>
+        <div className="sheet"><div className="wrap">
         <StoryNav />
         <Chapter />
-      </article>
       <nav className="story-actions story-end" aria-label="Continue reading">
         <WorkLink to="/life">All chapters</WorkLink>
         <WorkLink to={next ? `/life/${next.slug}` : '/life/little-moments'}>{next?.name ?? 'Little moments'}</WorkLink>
       </nav>
+      </div></div>
+      </article>
     </main>
   )
 }
@@ -222,18 +228,20 @@ export function CityChapter() {
 // Display photographs in staggered spreads with only a few short captions.
 export function LittleMoments() {
   return (
-    <main className="story-page wrap" id="main" tabIndex={-1}>
-      <header className="story-title">
+    <main className="story-page" id="main" tabIndex={-1}>
+      <header className="story-title wrap">
         <p className="eyebrow editorial-label">Photo journal</p>
         <h1>Little moments.</h1>
         <p className="story-lead">Things I found beautiful enough to photograph, and a few ordinary things I wanted to remember.</p>
       </header>
+      <div className="sheet"><div className="wrap">
       <StoryNav />
       <PhotoAlbum />
       <nav className="story-actions story-end" aria-label="Explore more">
         <WorkLink to="/life">My story</WorkLink>
         <WorkLink to="/">Homepage</WorkLink>
       </nav>
+      </div></div>
     </main>
   )
 }

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --accent: #34558a;
+  --accent: #b8431f;
 }
 
 html, body, #root {
@@ -11,8 +11,8 @@ html, body, #root {
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  background-color: #faf9f5;
+  font-family: 'Anek Latin Variable', system-ui, sans-serif;
+  background-color: #fff;
 }
 
 /* Visible focus states for keyboard navigation */
