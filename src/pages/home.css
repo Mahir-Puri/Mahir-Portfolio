@@ -21,6 +21,10 @@
   position: fixed; inset: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 0 2.4vw 13vh; margin: 0;
   color: #fff; font-weight: 800; font-size: 17.6vw; line-height: .8; letter-spacing: -.045em; pointer-events: none; overflow: hidden; white-space: nowrap;
 }
+/* The portrait scales with screen height and the lettering with width, so size
+   the name from both: "Mahir" ends just left of the head instead of under it,
+   and "Puri" starts just right of it. */
+.giant-name { font-size: calc(19.4vw - 6vh); padding-right: calc(12.9vw - 4.2vh); }
 .giant-name span:first-child { transform: translateX(calc(var(--opening) * -62vw)); }
 .giant-name span:last-child { transform: translateX(calc(var(--opening) * 62vw)); }
 .giant-close { font-size: 15vw; letter-spacing: -.03em; }
