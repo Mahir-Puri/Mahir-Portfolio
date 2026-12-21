@@ -17,7 +17,5 @@
     "strict": true,
     "esModuleInterop": true
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src", "build", "vite.config.ts"]
 }

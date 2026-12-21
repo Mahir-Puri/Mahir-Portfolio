@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --accent: #e50914;
+  --accent: #34558a;
 }
 
 html, body, #root {
@@ -12,30 +12,7 @@ html, body, #root {
 
 body {
   font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-  background-color: #0b0b0f;
-  background-image: url('/noise.png'), theme('backgroundImage.cinema-gradient');
-  background-blend-mode: overlay;
-}
-
-/* Horizontal scroll snap for carousels */
-.snap-x-mandatory {
-  scroll-snap-type: x mandatory;
-}
-.snap-start {
-  scroll-snap-align: start;
-}
-
-/* Shiny hover effect */
-.shine:hover {
-  box-shadow: 0 0 30px rgba(229,9,20,0.45);
-  filter: saturate(1.1);
-  transform: translateY(-2px) scale(1.01);
-}
-
-.neu-surface {
-  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0));
-  border: 1px solid rgba(255,255,255,0.06);
-  backdrop-filter: blur(8px);
+  background-color: #faf9f5;
 }
 
 /* Visible focus states for keyboard navigation */
@@ -56,27 +33,6 @@ button:focus-visible,
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  /* view-transition pseudo-elements live outside the normal tree, so the
-     rule above doesn't reach them; neutralize separately as a failsafe. */
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
-/* Netflix-style card-to-detail expand, driven by the View Transitions API.
-   Falls back silently in browsers without support (React Router feature-
-   detects this). Named groups (project-cover-<slug>) get the browser's
-   default morph between the card thumbnail and the detail page header. */
-::view-transition-group(*) {
-  animation-duration: 0.38s;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.22s;
 }
 
 /* Printable, non-wasteful print styles: light background, no dark boxes */
@@ -89,8 +45,6 @@ button:focus-visible,
     backdrop-filter: none !important;
     color: #111 !important;
     border-color: #ccc !important;
-    /* whileInView animations never fire without scrolling, which print
-       rendering doesn't do; force everything visible so nothing is lost. */
     opacity: 1 !important;
     transform: none !important;
   }
